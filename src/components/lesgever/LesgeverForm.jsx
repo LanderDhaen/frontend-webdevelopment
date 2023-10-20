@@ -99,7 +99,7 @@ export default function LesgeverForm({ saveLesgever = (l) => l }) {
           label="Naam: "
           type="text"
           placeholder="Naam van deze lesgever"
-          validation={{ required: "Je dient dit veld in te vullen" }}
+          validation={{ required: " Je dient dit veld in te vullen" }}
           errors={errors}
         />
         <SelectInput
@@ -117,14 +117,14 @@ export default function LesgeverForm({ saveLesgever = (l) => l }) {
             "Dolfijnen",
             "Los",
           ]}
-          validation={{ required: "Je dient een groep te kiezen" }}
+          validation={{ required: " Je dient een groep te kiezen" }}
           errors={errors}
         />
         <DateInput
           label="Geboortedatum: "
           type="date"
           placeholder="Geboortedatum van deze lesgever"
-          validation={{ required: "Je dient een geboortedatum in te vullen" }}
+          validation={{ required: " Je dient een geboortedatum in te vullen" }}
           errors={errors}
         />
         <SelectInput
@@ -133,7 +133,7 @@ export default function LesgeverForm({ saveLesgever = (l) => l }) {
           placeholder="Kies het type van deze lesgever"
           defaultValue=""
           opties={["Reserve", "Vast", "Verantwoordelijke", "Redder", "Lesvrij"]}
-          validation={{ required: "Je dient een type te kiezen" }}
+          validation={{ required: " Je dient een type te kiezen" }}
           errors={errors}
         />
         <SelectInput
@@ -154,14 +154,14 @@ export default function LesgeverForm({ saveLesgever = (l) => l }) {
           label="Email: "
           type="text"
           placeholder="Email-adres van deze lesgever"
-          validation={{ required: "Je dient een email-adres in te vullen" }}
+          validation={{ required: " Je dient een email-adres in te vullen" }}
           errors={errors}
         />
         <TextInput
           label="GSM-nummer: "
           type="text"
           placeholder="GSM-nummer van deze lesgever"
-          validation={{ required: "Je dient een gsm-nummer in te vullen" }}
+          validation={{ required: " Je dient een gsm-nummer in te vullen" }}
           errors={errors}
         />
         <br />
