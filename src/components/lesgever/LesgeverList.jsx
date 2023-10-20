@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { LESGEVER_DATA, GROEP_DATA } from "../api/mock_data";
+import { useContext, useState } from "react";
+import { LESGEVER_DATA, GROEP_DATA } from "../../api/mock_data";
 import { useCallback } from "react";
 import Lesgever from "./Lesgever";
+import LesgeverForm from "./LesgeverForm";
 
 export default function LesgeverList() {
   const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
@@ -27,6 +28,15 @@ export default function LesgeverList() {
     [lesgevers]
   );
 
+  const saveLesgever = useCallback((l) => {
+    //  const id = TBD afhankelijk van de database
+    const newLesgever = {
+      naam: l.naam,
+      ...l,
+    };
+    setLesgevers((lesgevers) => lesgevers.concat(newLesgever));
+  }, []);
+
   const gefilterdeLesgevers = gekozenGroep
     ? lesgevers.filter((lesgever) => lesgever.groep === gekozenGroep.naam)
     : [];
@@ -41,7 +51,14 @@ export default function LesgeverList() {
         minHeight: "100vh",
       }}
     >
-      <h1>Lesgevers Aqua United</h1>
+      <div
+        style={{
+          border: "2px solid white",
+          padding: "20px",
+        }}
+      >
+        <h1>Lesgevers Aqua United</h1>
+      </div>
       <div>
         <p>
           Kies een groep:{" "}
@@ -79,6 +96,8 @@ export default function LesgeverList() {
       {gekozenLesgever && (
         <Lesgever key={gekozenLesgever.id} {...gekozenLesgever} />
       )}
+
+      <LesgeverForm saveLesgever={saveLesgever} />
     </div>
   );
 }

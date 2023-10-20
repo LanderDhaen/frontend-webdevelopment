@@ -6,6 +6,8 @@ export default function Lesgever({
   aanwezigheidspercentage,
   diploma,
   imageURL,
+  email,
+  GSM,
 }) {
   return (
     <div className="card text-center">
@@ -13,16 +15,19 @@ export default function Lesgever({
       <div className="card-body">
         <h2 className="card-title">{naam}</h2>
         <p className="card-text">
-          <b>Geboortedatum:</b>
-          {geboortedatum}
+          <b>Geboortedatum:</b> {geboortedatum}
           <br />
           <b>Groep:</b> {groep}
           <br />
           <b>Type lesgever:</b> {type}
           <br />
-          <b>Aanwezigheidspercentage:</b> {aanwezigheidspercentage} %
+          <b>Aanwezigheidspercentage:</b> {aanwezigheidspercentage}%
           <br />
           <b>Diploma:</b> {diploma}
+          <br />
+          <b>Email:</b> {email}
+          <br />
+          <b>GSM:</b> {GSM}
         </p>
       </div>
     </div>
