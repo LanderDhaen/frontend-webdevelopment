@@ -4,6 +4,9 @@ import { useCallback } from "react";
 import Lesgever from "./Lesgever";
 import LesgeverForm from "./LesgeverForm";
 import LesgeverTable from "./LesgeverTable";
+import useSWR from "swr";
+import { getAll } from "../../api";
+import AsyncData from "../AsyncData";
 
 export default function LesgeverList() {
   const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
@@ -13,6 +16,12 @@ export default function LesgeverList() {
   const [toonForm, setToonForm] = useState(false);
   const [toonTabel, setToonTabel] = useState(false);
   const [toonZoek, setToonZoek] = useState(false);
+
+  const {
+    data: transactions = [],
+    isLoading,
+    error,
+  } = useSWR("lesgevers", getAll);
 
   const handleGekozenGroep = useCallback(
     (event) => {
@@ -57,6 +66,38 @@ export default function LesgeverList() {
     setToonZoek(!toonZoek);
   };
 
+  const createLesgever = useCallback(
+    (
+      naam,
+      geboortedatum,
+      type,
+      aanwezigheidspercentage,
+      diploma,
+      imageURL,
+      email,
+      GSM,
+      groep_id
+    ) => {
+      const newLesgevers = [
+        {
+          naam,
+          geboortedatum: new Date(geboortedatum),
+          type,
+          aanwezigheidspercentage,
+          diploma,
+          imageURL,
+          email,
+          GSM,
+          groep_id,
+        },
+        ...transactions,
+      ];
+      // 👇 5
+      // setLesgevers(newLesgevers);
+    },
+    [transactions]
+  );
+
   return (
     <div
       style={{
@@ -86,7 +127,9 @@ export default function LesgeverList() {
         {toonZoek ? "Terug" : "Zoek een lesgever"}
       </button>
       {toonTabel ? (
-        <LesgeverTable lesgevers={lesgevers} />
+        <AsyncData loading={isLoading} error={error}>
+          <LesgeverTable lesgevers={lesgevers} />
+        </AsyncData>
       ) : toonForm ? (
         <LesgeverForm saveLesgever={saveLesgever} />
       ) : (
