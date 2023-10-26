@@ -7,8 +7,8 @@ export default function Groep({ naam, beschrijving, aantal, lesgevers }) {
       <p className="card-text">
         {beschrijving}
         <br />
-        <b>Aantal lesgevers: </b>
-        {aantal}
+        <b>Aantal lesgevers: </b> {aantal}
+        <br />
       </p>
       <LesgeverTable lesgevers={lesgevers} />
     </div>

@@ -12,8 +12,6 @@ export default function GroepList() {
       setGekozenGroep(
         groepen.find((g) => g.id === parseInt(event.target.value))
       );
-
-      console.log(gekozenGroep);
     },
     [groepen]
   );
@@ -38,7 +36,12 @@ export default function GroepList() {
           ))}
         </select>
       </p>
-      <Groep lesgevers={gefilterdeLesgevers} />
+      <Groep
+        naam={gekozenGroep ? gekozenGroep.naam : ""}
+        beschrijving={gekozenGroep ? gekozenGroep.beschrijving : ""}
+        aantal={gekozenGroep ? gekozenGroep.aantal : 0}
+        lesgevers={gefilterdeLesgevers}
+      />
     </div>
   );
 }
