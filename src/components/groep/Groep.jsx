@@ -1,11 +1,6 @@
-export default Groep({
-  id,
-  naam,
-  beschrijving,
-  aantal,
-});
+import LesgeverTable from "../lesgever/LesgeverTable";
 
-{
+export default function Groep({ naam, beschrijving, aantal, lesgevers }) {
   return (
     <div className="card-body">
       <h1 className="card-title">{naam}</h1>
@@ -15,6 +10,7 @@ export default Groep({
         <b>Aantal lesgevers: </b>
         {aantal}
       </p>
+      <LesgeverTable lesgevers={lesgevers} />
     </div>
   );
 }

@@ -5,8 +5,8 @@ import { createContext } from "react";
 function App() {
   return (
     <div>
-      <LesgeverList />
       <GroepList />
+      <LesgeverList />
     </div>
   );
 }
