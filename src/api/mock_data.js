@@ -13,7 +13,7 @@ const LESGEVER_DATA = [
   },
   {
     id: 1,
-    naam: "Robbe De",
+    naam: "Robbe De Rijck",
     groep: "Dolfijnen",
     geboortedatum: "18-02-1998",
     type: "Verantwoordelijke",

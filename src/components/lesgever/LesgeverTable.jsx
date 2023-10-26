@@ -5,7 +5,6 @@ export default function LesgeverTable({ lesgevers }) {
         <tr>
           <th>Naam</th>
           <th>Groep</th>
-          {/* Add more table headers as needed */}
         </tr>
       </thead>
       <tbody>
@@ -13,7 +12,6 @@ export default function LesgeverTable({ lesgevers }) {
           <tr key={lesgever.id}>
             <td>{lesgever.naam}</td>
             <td>{lesgever.groep}</td>
-            {/* Add more table data as needed */}
           </tr>
         ))}
       </tbody>

@@ -4,21 +4,23 @@ import { useCallback } from "react";
 import Lesgever from "./Lesgever";
 import LesgeverForm from "./LesgeverForm";
 import LesgeverTable from "./LesgeverTable";
+import LesgeverZoekbalk from "./LesgeverZoekbalk";
 import useSWR from "swr";
 import { getAll } from "../../api";
 import AsyncData from "../AsyncData";
 
 export default function LesgeverList() {
-  const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
+  // const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
   const [groepen, setGroepen] = useState(GROEP_DATA);
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
   const [gekozenGroep, setGekozenGroep] = useState(null);
   const [toonForm, setToonForm] = useState(false);
   const [toonTabel, setToonTabel] = useState(false);
   const [toonZoek, setToonZoek] = useState(false);
+  const [toonZoekbalk, setToonZoekbalk] = useState(false);
 
   const {
-    data: transactions = [],
+    data: lesgevers = [],
     isLoading,
     error,
   } = useSWR("lesgevers", getAll);
@@ -66,6 +68,10 @@ export default function LesgeverList() {
     setToonZoek(!toonZoek);
   };
 
+  const handleToonZoekbalk = () => {
+    setToonZoekbalk(!toonZoekbalk);
+  };
+
   const createLesgever = useCallback(
     (
       naam,
@@ -95,8 +101,12 @@ export default function LesgeverList() {
       // 👇 5
       // setLesgevers(newLesgevers);
     },
-    [transactions]
+    [lesgevers]
   );
+
+  const handleSearch = (filterLesgevers) => {
+    setLesgevers(filterLesgevers);
+  };
 
   return (
     <div
@@ -117,14 +127,29 @@ export default function LesgeverList() {
         <h1>Lesgevers Aqua United</h1>
         <br />
       </div>
-      <button onClick={handleToonTabel} disabled={toonForm || toonZoek}>
+      <button
+        onClick={handleToonTabel}
+        disabled={toonForm || toonZoek || toonZoekbalk}
+      >
         {toonTabel ? "Terug" : "Geef alle lesgevers weer"}
       </button>
-      <button onClick={handleToonForm} disabled={toonTabel || toonZoek}>
+      <button
+        onClick={handleToonForm}
+        disabled={toonTabel || toonZoek || toonZoekbalk}
+      >
         {toonForm ? "Terug" : "Voeg een lesgever toe"}
       </button>
-      <button onClick={handleToonZoek} disabled={toonForm || toonTabel}>
+      <button
+        onClick={handleToonZoek}
+        disabled={toonForm || toonTabel || toonZoekbalk}
+      >
         {toonZoek ? "Terug" : "Zoek een lesgever"}
+      </button>
+      <button
+        onClick={handleToonZoekbalk}
+        disabled={toonForm || toonTabel || toonZoek}
+      >
+        {toonZoekbalk ? "Terug" : "Zoek een lesgever (balk)"}
       </button>
       {toonTabel ? (
         <AsyncData loading={isLoading} error={error}>
@@ -132,6 +157,8 @@ export default function LesgeverList() {
         </AsyncData>
       ) : toonForm ? (
         <LesgeverForm saveLesgever={saveLesgever} />
+      ) : toonZoekbalk ? (
+        <LesgeverZoekbalk lesgevers={lesgevers} onSearch={handleSearch} />
       ) : (
         toonZoek && (
           <div>
