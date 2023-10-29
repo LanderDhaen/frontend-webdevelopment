@@ -5,6 +5,7 @@ import Lesgever from "./Lesgever";
 import LesgeverForm from "./LesgeverForm";
 import LesgeverTable from "./LesgeverTable";
 import LesgeverZoekbalk from "./LesgeverZoekbalk";
+import LesgeverZoek from "./LesgeverZoek";
 import useSWR from "swr";
 import { getAll } from "../../api";
 import AsyncData from "../AsyncData";
@@ -25,15 +26,6 @@ export default function LesgeverList() {
     isLoading,
     error,
   } = useSWR("lesgevers", getAll);
-
-  const handleGekozenGroep = useCallback(
-    (event) => {
-      setGekozenGroep(
-        groepen.find((g) => g.id === parseInt(event.target.value))
-      );
-    },
-    [groepen]
-  );
 
   const handleGekozenLesgever = useCallback(
     (event) => {
@@ -148,7 +140,7 @@ export default function LesgeverList() {
       ) : toonZoekbalk ? (
         <LesgeverZoekbalk lesgevers={lesgevers} onSearch={handleSearch} />
       ) : toonZoek ? (
-        <Dropdown opties={groepen} header="Groepen" />
+        <LesgeverZoek groepen={groepen} lesgevers={lesgevers} />
       ) : null}
     </div>
   );
