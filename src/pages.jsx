@@ -6,7 +6,7 @@ export const Home = () => (
   <div>
     <h1>Home</h1>
     <p>Welkom op het lesgeverplatform van Aqua United</p>
-    <ul>
+    <ul style={{ listStyle: "none" }}>
       <li>
         <Link to="/over">Over</Link>
       </li>

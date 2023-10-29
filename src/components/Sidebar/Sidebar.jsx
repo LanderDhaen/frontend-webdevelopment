@@ -1,30 +1,69 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import MenuButton from "./MenuButton";
+import { NavLink, ScrollRestoration } from "react-router-dom";
 
 export default function Sidebar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebar, setSidebar] = useState(false);
+
+  const toonSidebar = () => {
+    setSidebar(!sidebar);
+  };
 
   return (
-    <div className={`sidebar ${menuOpen ? "open" : ""}`}>
-      <MenuButton onToggle={setMenuOpen} />
-      <div className="sidebar-opties">
-        {menuOpen && (
-          <ul className="menu-links">
-            <li>
-              <NavLink to="/">Home</NavLink>
-            </li>
-            <li>
-              <NavLink to="/over">Over ons</NavLink>
-            </li>
-            <li>
-              <NavLink to="/lesgevers">Lesgevers</NavLink>
-            </li>
-            <li>
-              <NavLink to="/groepen">Groepen</NavLink>
-            </li>
-          </ul>
-        )}
+    <div>
+      <button
+        className="btn btn-primary"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasWithBothOptions"
+        aria-controls="offcanvasWithBothOptions"
+        onClick={toonSidebar}
+      >
+        - - -
+      </button>
+
+      <div
+        className={`offcanvas offcanvas-start  ${sidebar ? "show" : ""}`}
+        data-bs-scroll="true"
+        tabindex="-1"
+        id="offcanvasWithBothOptions"
+        aria-labelledby="offcanvasWithBothOptionsLabel"
+      >
+        <div className="offcanvas-header text-center">
+          <h5 className="offcanvas-title">Menu</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+            onClick={toonSidebar}
+          ></button>
+        </div>
+        <div className="offcanvas-body">
+          <nav>
+            <ul style={{ listStyle: "none" }}>
+              <li>
+                <NavLink to="/" className="nav-link">
+                  Home
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/over" className="nav-link">
+                  Over ons
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/lesgevers" className="nav-link">
+                  Lesgevers
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/groepen" className="nav-link">
+                  Groepen
+                </NavLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </div>
   );

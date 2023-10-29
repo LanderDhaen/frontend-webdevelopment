@@ -8,6 +8,7 @@ import LesgeverZoekbalk from "./LesgeverZoekbalk";
 import useSWR from "swr";
 import { getAll } from "../../api";
 import AsyncData from "../AsyncData";
+import Dropdown from "../extra/Dropdown";
 
 export default function LesgeverList() {
   // const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
@@ -109,21 +110,8 @@ export default function LesgeverList() {
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100vh",
-      }}
-    >
-      <div
-        style={{
-          border: "2px solid white",
-          padding: "20px",
-        }}
-      >
+    <div>
+      <div>
         <h1>Lesgevers Aqua United</h1>
         <br />
       </div>
@@ -159,49 +147,9 @@ export default function LesgeverList() {
         <LesgeverForm saveLesgever={saveLesgever} />
       ) : toonZoekbalk ? (
         <LesgeverZoekbalk lesgevers={lesgevers} onSearch={handleSearch} />
-      ) : (
-        toonZoek && (
-          <div>
-            <div>
-              <p>
-                Kies een groep:{" "}
-                <select
-                  onChange={handleGekozenGroep}
-                  value={gekozenGroep ? gekozenGroep.id : ""}
-                >
-                  <option value="">Maak een keuze</option>
-                  {groepen.map((groep) => (
-                    <option key={groep.id} value={groep.id}>
-                      {groep.naam}
-                    </option>
-                  ))}
-                </select>
-              </p>
-            </div>
-            <div>
-              {gekozenGroep && (
-                <p>
-                  Kies een lesgever:{" "}
-                  <select
-                    onChange={handleGekozenLesgever}
-                    value={gekozenLesgever ? gekozenLesgever.id : ""}
-                  >
-                    <option value="">Maak een keuze</option>
-                    {gefilterdeLesgevers.map((lesgever) => (
-                      <option key={lesgever.id} value={lesgever.id}>
-                        {lesgever.naam}
-                      </option>
-                    ))}
-                  </select>
-                </p>
-              )}
-            </div>
-            {gekozenLesgever && (
-              <Lesgever key={gekozenLesgever.id} {...gekozenLesgever} />
-            )}
-          </div>
-        )
-      )}
+      ) : toonZoek ? (
+        <Dropdown opties={groepen} header="Groepen" />
+      ) : null}
     </div>
   );
 }
