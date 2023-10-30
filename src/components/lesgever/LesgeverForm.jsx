@@ -1,7 +1,14 @@
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
+import { add } from "../../api";
+import useSWRMutation from "swr/mutation";
 
-export default function LesgeverForm({ saveLesgever = (l) => l }) {
+export default function LesgeverForm() {
+  const { trigger: saveLesgever, error: saveError } = useSWRMutation(
+    "lesgevers",
+    add
+  );
+
   const {
     register,
     handleSubmit,
@@ -10,8 +17,27 @@ export default function LesgeverForm({ saveLesgever = (l) => l }) {
   } = useForm();
 
   const onSubmit = useCallback(
-    (data) => {
-      saveLesgever(data);
+    async (data) => {
+      const {
+        naam,
+        groep,
+        geboortedatum,
+        type,
+        aanwezigheidspercentage,
+        diploma,
+        email,
+        GSM,
+      } = data;
+      await saveLesgever({
+        naam,
+        groep,
+        geboortedatum,
+        type,
+        aanwezigheidspercentage,
+        diploma,
+        email,
+        GSM,
+      });
       reset();
     },
     [reset, saveLesgever]

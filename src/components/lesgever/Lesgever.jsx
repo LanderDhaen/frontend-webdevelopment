@@ -1,4 +1,8 @@
-export default function Lesgever({
+import { memo, useCallback } from "react";
+import { FaRegTrashCan } from "react-icons/fa6";
+
+export default memo(function Lesgever({
+  id,
   naam,
   groep,
   geboortedatum,
@@ -8,7 +12,12 @@ export default function Lesgever({
   imageURL,
   email,
   GSM,
+  onDelete,
 }) {
+  const handleDelete = useCallback(() => {
+    onDelete(id);
+  }, [id, onDelete]);
+
   return (
     <div className="card text-center">
       <img className="card-img-top image-thumbnail" src={imageURL} />
@@ -28,8 +37,12 @@ export default function Lesgever({
           <b>Email:</b> {email}
           <br />
           <b>GSM:</b> {GSM}
+          <br />
+          <button className="btn btn-primary" onClick={handleDelete}>
+            <FaRegTrashCan /> | Verwijder deze lesgever
+          </button>
         </p>
       </div>
     </div>
   );
-}
+});

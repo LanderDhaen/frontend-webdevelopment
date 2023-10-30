@@ -4,7 +4,9 @@ import {
   useNavigate,
   NavLink,
 } from "react-router-dom";
-import Sidebar from "./components/Sidebar/Sidebar"; // Import the Sidebar component
+
+import { HiHome } from "react-icons/hi";
+import Sidebar from "./components/extra/Sidebar";
 
 export default function Root() {
   const navigate = useNavigate();
@@ -17,7 +19,9 @@ export default function Root() {
     <div>
       <Sidebar />
       <Outlet />
-      <button onClick={handleNaarHome}>Ga naar home!</button>
+      <button onClick={handleNaarHome}>
+        <HiHome /> | Ga naar home!
+      </button>
       <ScrollRestoration />
     </div>
   );

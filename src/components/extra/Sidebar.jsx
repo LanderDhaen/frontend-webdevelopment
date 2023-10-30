@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink, ScrollRestoration } from "react-router-dom";
+import { HiBars4 } from "react-icons/hi2";
 
 export default function Sidebar() {
   const [sidebar, setSidebar] = useState(false);
@@ -11,14 +12,12 @@ export default function Sidebar() {
   return (
     <div>
       <button
-        className="btn btn-primary"
-        type="button"
         data-bs-toggle="offcanvas"
         data-bs-target="#offcanvasWithBothOptions"
         aria-controls="offcanvasWithBothOptions"
         onClick={toonSidebar}
       >
-        - - -
+        <HiBars4 />
       </button>
 
       <div

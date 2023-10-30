@@ -7,3 +7,11 @@ export async function getAll(url) {
 
   return data.items;
 }
+
+export async function deleteById(url, id) {
+  await axios.delete(`${baseUrl}/${url}/${id}`);
+}
+
+export async function add(url, { body }) {
+  await axios.post(`${baseUrl}/${url}`, body);
+}

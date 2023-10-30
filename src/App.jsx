@@ -1,12 +1,12 @@
-import LesgeverList from "./components/lesgever/LesgeverList";
-import GroepList from "./components/groep/GroepList";
 import { createContext } from "react";
+import LesgeverPage from "./components/lesgever/LesgeverPage";
+import GroepPage from "./components/groep/GroepPage";
 
 function App() {
   return (
     <div>
-      <GroepList />
-      <LesgeverList />
+      <GroepPage />
+      <LesgeverPage />
     </div>
   );
 }

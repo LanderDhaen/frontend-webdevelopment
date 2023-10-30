@@ -7,11 +7,11 @@ import LesgeverTable from "./LesgeverTable";
 import LesgeverZoekbalk from "./LesgeverZoekbalk";
 import LesgeverZoek from "./LesgeverZoek";
 import useSWR from "swr";
-import { getAll } from "../../api";
+import { getAll, deleteById } from "../../api";
 import AsyncData from "../AsyncData";
 import Dropdown from "../extra/Dropdown";
 
-export default function LesgeverList() {
+export default function LesgeverPage() {
   // const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
   const [groepen, setGroepen] = useState(GROEP_DATA);
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
