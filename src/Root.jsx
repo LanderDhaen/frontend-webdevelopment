@@ -19,6 +19,7 @@ export default function Root() {
     <div>
       <Sidebar />
       <Outlet />
+      <br />
       <button onClick={handleNaarHome}>
         <HiHome /> | Ga naar home!
       </button>

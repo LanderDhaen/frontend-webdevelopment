@@ -8,10 +8,10 @@ export async function getAll(url) {
   return data.items;
 }
 
-export async function deleteById(url, id) {
+export async function deleteById(url, { arg: id }) {
   await axios.delete(`${baseUrl}/${url}/${id}`);
 }
 
-export async function add(url, { body }) {
+export async function save(url, { arg: body }) {
   await axios.post(`${baseUrl}/${url}`, body);
 }

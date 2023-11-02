@@ -64,6 +64,7 @@ export default function LesgeverZoek({ lesgevers }) {
           />
         )}
       </div>
+      <br />
       {gekozenLesgever && <Lesgever lesgever={gekozenLesgever} />}
     </div>
   );
