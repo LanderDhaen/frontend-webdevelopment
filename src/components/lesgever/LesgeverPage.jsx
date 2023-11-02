@@ -27,15 +27,6 @@ export default function LesgeverPage() {
     error,
   } = useSWR("lesgevers", getAll);
 
-  const handleGekozenLesgever = useCallback(
-    (event) => {
-      setGekozenLesgever(
-        lesgevers.find((l) => l.id === parseInt(event.target.value))
-      );
-    },
-    [lesgevers]
-  );
-
   const saveLesgever = useCallback((l) => {
     //  const id = TBD afhankelijk van de database
     const newLesgever = {
@@ -44,10 +35,6 @@ export default function LesgeverPage() {
     };
     setLesgevers((lesgevers) => lesgevers.concat(newLesgever));
   }, []);
-
-  const gefilterdeLesgevers = gekozenGroep
-    ? lesgevers.filter((lesgever) => lesgever.groep === gekozenGroep.naam)
-    : [];
 
   const handleToonTabel = () => {
     setToonTabel(!toonTabel);

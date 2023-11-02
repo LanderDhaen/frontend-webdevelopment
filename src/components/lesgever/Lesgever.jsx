@@ -1,42 +1,30 @@
 import { memo, useCallback } from "react";
 import { FaRegTrashCan } from "react-icons/fa6";
 
-export default memo(function Lesgever({
-  id,
-  naam,
-  groep,
-  geboortedatum,
-  type,
-  aanwezigheidspercentage,
-  diploma,
-  imageURL,
-  email,
-  GSM,
-  onDelete,
-}) {
+export default memo(function Lesgever({ lesgever, onDelete }) {
   const handleDelete = useCallback(() => {
-    onDelete(id);
-  }, [id, onDelete]);
+    onDelete(lesgever.lesgever_id);
+  }, [lesgever.lesgever_id, onDelete]);
 
   return (
     <div className="card text-center">
-      <img className="card-img-top image-thumbnail" src={imageURL} />
+      <img className="card-img-top image-thumbnail" src={lesgever.imageURL} />
       <div className="card-body">
-        <h2 className="card-title">{naam}</h2>
+        <h2 className="card-title">{lesgever.lesgever_naam}</h2>
         <p className="card-text">
-          <b>Geboortedatum:</b> {geboortedatum}
+          <b>Geboortedatum:</b> {lesgever.geboortedatum}
           <br />
-          <b>Groep:</b> {groep}
+          <b>Groep:</b> {lesgever.groep.groep_naam}
           <br />
-          <b>Type lesgever:</b> {type}
+          <b>Type lesgever:</b> {lesgever.type}
           <br />
-          <b>Aanwezigheidspercentage:</b> {aanwezigheidspercentage}%
+          <b>Aanwezigheidspercentage:</b> {lesgever.aanwezigheidspercentage}%
           <br />
-          <b>Diploma:</b> {diploma}
+          <b>Diploma:</b> {lesgever.diploma}
           <br />
-          <b>Email:</b> {email}
+          <b>Email:</b> {lesgever.email}
           <br />
-          <b>GSM:</b> {GSM}
+          <b>GSM:</b> {lesgever.GSM}
           <br />
           <button className="btn btn-primary" onClick={handleDelete}>
             <FaRegTrashCan /> | Verwijder deze lesgever

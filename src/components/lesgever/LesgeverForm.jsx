@@ -165,7 +165,7 @@ export default function LesgeverForm() {
         <SelectInput
           label="Diploma: "
           type="select"
-          placeholder="Kies het diploma van deze lesgever (optioneel)"
+          placeholder="Kies het diploma van deze lesgever"
           defaultValue=""
           opties={[
             "Geen",
@@ -174,6 +174,7 @@ export default function LesgeverForm() {
             "Hoger redder",
             "Leerkracht LO",
           ]}
+          validation={{ required: "Je dient een diploma te kiezen" }}
           errors={errors}
         />
         <TextInput

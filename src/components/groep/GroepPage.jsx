@@ -32,16 +32,7 @@ export default function GroepList() {
         header="Groepen"
         onSelect={handleGekozenGroep}
       />
-      <div>
-        {gekozenGroep && (
-          <Groep
-            naam={gekozenGroep ? gekozenGroep.naam : ""}
-            beschrijving={gekozenGroep ? gekozenGroep.beschrijving : ""}
-            aantal={gekozenGroep ? gekozenGroep.aantal_lesgevers : 0}
-            lesgevers={gekozenGroep ? gekozenGroep.lesgevers : []}
-          />
-        )}
-      </div>
+      <div>{gekozenGroep && <Groep groep={gekozenGroep} />}</div>
     </div>
   );
 }

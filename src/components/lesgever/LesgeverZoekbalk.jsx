@@ -5,7 +5,7 @@ export default function LesgeverZoekbalk({ lesgevers, onSearch }) {
 
   useEffect(() => {
     const filteredLesgevers = lesgevers.filter((lesgever) =>
-      lesgever.naam.toLowerCase().includes(text.toLowerCase())
+      lesgever.lesgever_naam.toLowerCase().includes(text.toLowerCase())
     );
     onSearch(filteredLesgevers);
   }, [text, lesgevers, onSearch]);
