@@ -1,6 +1,7 @@
 import GroepPage from "./components/groep/GroepPage";
 import { Link, useLocation } from "react-router-dom";
 import LesgeverPage from "./components/lesgever/LesgeverPage";
+import LesvoorbereidingPage from "./components/lesvoorbereiding/LesvoorbereidingPage";
 
 export const Home = () => (
   <div>
@@ -15,6 +16,9 @@ export const Home = () => (
       </li>
       <li>
         <Link to="/groepen">Groepen</Link>
+      </li>
+      <li>
+        <Link to="/lesvoorbereidingen">Lesvoorbereidingen</Link>
       </li>
     </ul>
   </div>
@@ -38,6 +42,13 @@ export const Groepen = () => (
   <div>
     <h1>Groepen</h1>
     <GroepPage />
+  </div>
+);
+
+export const Lesvoorbereidingen = () => (
+  <div>
+    <h1>Lesvoorbereidingen</h1>
+    <LesvoorbereidingPage />
   </div>
 );
 

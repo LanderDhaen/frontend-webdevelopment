@@ -46,23 +46,40 @@ export default function Sidebar() {
           <nav>
             <ul style={{ listStyle: "none" }}>
               <li>
-                <NavLink to="/" className="nav-link">
+                <NavLink to="/" className="nav-link" onClick={toonSidebar}>
                   Home
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/over" className="nav-link">
+                <NavLink to="/over" className="nav-link" onClick={toonSidebar}>
                   Over ons
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/lesgevers" className="nav-link">
+                <NavLink
+                  to="/lesgevers"
+                  className="nav-link"
+                  onClick={toonSidebar}
+                >
                   Lesgevers
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/groepen" className="nav-link">
+                <NavLink
+                  to="/groepen"
+                  className="nav-link"
+                  onClick={toonSidebar}
+                >
                   Groepen
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/lesvoorbereidingen"
+                  className="nav-link"
+                  onClick={toonSidebar}
+                >
+                  Lesvoorbereidingen
                 </NavLink>
               </li>
             </ul>

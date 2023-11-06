@@ -2,10 +2,10 @@ import { useState } from "react";
 import Lesgever from "./Lesgever";
 
 export default function LesgeverTable({ lesgevers }) {
-  const [selectedLesgever, setSelectedLesgever] = useState(null);
+  const [gekozenLesgever, setGekozenLesgever] = useState(null);
 
-  const handleRowClick = (lesgever) => {
-    setSelectedLesgever(lesgever);
+  const handleGekozenLesgever = (gekozenLesgever) => {
+    setGekozenLesgever(gekozenLesgever);
   };
 
   return (
@@ -21,8 +21,8 @@ export default function LesgeverTable({ lesgevers }) {
           {lesgevers.map((lesgever) => (
             <tr
               key={lesgever.lesgever_id}
-              onClick={() => handleRowClick(lesgever)}
-              className={selectedLesgever === lesgever ? "selected" : ""}
+              onClick={() => handleGekozenLesgever(lesgever)}
+              className={gekozenLesgever === lesgever ? "selected" : ""}
             >
               <td>{lesgever.lesgever_naam}</td>
               <td>{lesgever.type}</td>
@@ -31,7 +31,7 @@ export default function LesgeverTable({ lesgevers }) {
         </tbody>
       </table>
       <br />
-      <div>{selectedLesgever && <Lesgever lesgever={selectedLesgever} />}</div>
+      <div>{gekozenLesgever && <Lesgever lesgever={gekozenLesgever} />}</div>
     </div>
   );
 }

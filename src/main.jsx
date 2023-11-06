@@ -3,7 +3,14 @@ import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { Home, Over, Lesgevers, Groepen, NotFound } from "./pages.jsx";
+import {
+  Home,
+  Over,
+  Lesgevers,
+  Groepen,
+  Lesvoorbereidingen,
+  NotFound,
+} from "./pages.jsx";
 import Root from "./Root.jsx";
 
 const router = createBrowserRouter([
@@ -16,6 +23,7 @@ const router = createBrowserRouter([
       { path: "over", element: <Over /> },
       { path: "lesgevers", element: <Lesgevers /> },
       { path: "groepen", element: <Groepen /> },
+      { path: "lesvoorbereidingen", element: <Lesvoorbereidingen /> },
       { path: "*", element: <NotFound /> },
     ],
   },

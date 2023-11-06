@@ -1,7 +1,5 @@
 import { useContext, useState } from "react";
-import { LESGEVER_DATA, GROEP_DATA } from "../../api/mock_data";
 import { useCallback } from "react";
-import Lesgever from "./Lesgever";
 import LesgeverForm from "./LesgeverForm";
 import LesgeverTable from "./LesgeverTable";
 import LesgeverZoekbalk from "./LesgeverZoekbalk";
@@ -9,13 +7,8 @@ import LesgeverZoek from "./LesgeverZoek";
 import useSWR from "swr";
 import { getAll, deleteById } from "../../api";
 import AsyncData from "../AsyncData";
-import Dropdown from "../extra/Dropdown";
 
 export default function LesgeverPage() {
-  // const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
-  const [groepen, setGroepen] = useState(GROEP_DATA);
-  const [gekozenLesgever, setGekozenLesgever] = useState(null);
-  const [gekozenGroep, setGekozenGroep] = useState(null);
   const [toonForm, setToonForm] = useState(false);
   const [toonTabel, setToonTabel] = useState(false);
   const [toonZoek, setToonZoek] = useState(false);
@@ -27,14 +20,7 @@ export default function LesgeverPage() {
     error,
   } = useSWR("lesgevers", getAll);
 
-  const saveLesgever = useCallback((l) => {
-    //  const id = TBD afhankelijk van de database
-    const newLesgever = {
-      naam: l.naam,
-      ...l,
-    };
-    setLesgevers((lesgevers) => lesgevers.concat(newLesgever));
-  }, []);
+  console.log(lesgevers);
 
   const handleToonTabel = () => {
     setToonTabel(!toonTabel);
@@ -51,38 +37,6 @@ export default function LesgeverPage() {
   const handleToonZoekbalk = () => {
     setToonZoekbalk(!toonZoekbalk);
   };
-
-  const createLesgever = useCallback(
-    (
-      naam,
-      geboortedatum,
-      type,
-      aanwezigheidspercentage,
-      diploma,
-      imageURL,
-      email,
-      GSM,
-      groep_id
-    ) => {
-      const newLesgevers = [
-        {
-          naam,
-          geboortedatum: new Date(geboortedatum),
-          type,
-          aanwezigheidspercentage,
-          diploma,
-          imageURL,
-          email,
-          GSM,
-          groep_id,
-        },
-        ...transactions,
-      ];
-      // 👇 5
-      // setLesgevers(newLesgevers);
-    },
-    [lesgevers]
-  );
 
   const handleSearch = (filterLesgevers) => {
     setLesgevers(filterLesgevers);
@@ -131,7 +85,7 @@ export default function LesgeverPage() {
       ) : toonZoekbalk ? (
         <LesgeverZoekbalk lesgevers={lesgevers} onSearch={handleSearch} />
       ) : toonZoek ? (
-        <LesgeverZoek groepen={groepen} lesgevers={lesgevers} />
+        <LesgeverZoek lesgevers={lesgevers} />
       ) : null}
     </div>
   );
