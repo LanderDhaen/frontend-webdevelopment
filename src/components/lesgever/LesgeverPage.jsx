@@ -97,24 +97,28 @@ export default function LesgeverPage() {
       <button
         onClick={handleToonTabel}
         disabled={toonForm || toonZoek || toonZoekbalk}
+        style={{ marginRight: "10px" }}
       >
         {toonTabel ? "Terug" : "Geef alle lesgevers weer"}
       </button>
       <button
         onClick={handleToonForm}
         disabled={toonTabel || toonZoek || toonZoekbalk}
+        style={{ marginRight: "10px" }}
       >
         {toonForm ? "Terug" : "Voeg een lesgever toe"}
       </button>
       <button
         onClick={handleToonZoek}
         disabled={toonForm || toonTabel || toonZoekbalk}
+        style={{ marginRight: "10px" }}
       >
         {toonZoek ? "Terug" : "Zoek een lesgever"}
       </button>
       <button
         onClick={handleToonZoekbalk}
         disabled={toonForm || toonTabel || toonZoek}
+        style={{ marginRight: "10px" }}
       >
         {toonZoekbalk ? "Terug" : "Zoek een lesgever (balk)"}
       </button>

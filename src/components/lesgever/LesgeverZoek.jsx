@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import Dropdown from "../extra/Dropdown";
+import List from "../extra/List";
 import Lesgever from "./Lesgever";
 import useSWR from "swr";
 import { getAll } from "../../api";
@@ -20,7 +21,6 @@ export default function LesgeverZoek({ lesgevers }) {
       setGekozenGroep(
         groepen.find((g) => g.groep_id === parseInt(gekozenGroep))
       );
-      console.log(gekozenGroep);
     },
     [groepen]
   );
@@ -33,8 +33,6 @@ export default function LesgeverZoek({ lesgevers }) {
     },
     [lesgevers]
   );
-
-  console.log(gekozenLesgever);
 
   const gefilterdeLesgevers = gekozenGroep
     ? lesgevers.filter(
@@ -50,16 +48,16 @@ export default function LesgeverZoek({ lesgevers }) {
 
   return (
     <div>
-      <Dropdown
+      <List
         opties={optiesGroepen}
-        header="Groepen"
+        header="Kies een groep"
         onSelect={handleGekozenGroep}
       />
       <div>
         {gekozenGroep && (
           <Dropdown
             opties={optiesLesgevers}
-            header="Lesgevers"
+            header={`Kies een lesgever uit de ${gekozenGroep.groep_naam}`}
             onSelect={handleGekozenLesgever}
           />
         )}

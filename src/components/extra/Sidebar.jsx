@@ -16,6 +16,11 @@ export default function Sidebar() {
         data-bs-target="#offcanvasWithBothOptions"
         aria-controls="offcanvasWithBothOptions"
         onClick={toonSidebar}
+        style={{
+          position: "fixed",
+          left: 0,
+          top: 0,
+        }}
       >
         <HiBars4 />
       </button>

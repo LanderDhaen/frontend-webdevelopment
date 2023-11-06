@@ -2,11 +2,9 @@ import { useState, useCallback } from "react";
 import Groep from "./Groep";
 import useSWR from "swr";
 import { getAll } from "../../api";
-import Dropdown from "../extra/Dropdown";
+import List from "../extra/List";
 
 export default function GroepList() {
-  //  const [groepen, setGroepen] = useState(GROEP_DATA);
-  // const [lesgevers, setLesgevers] = useState(LESGEVER_DATA);
   const [gekozenGroep, setGekozenGroep] = useState(null);
 
   const { data: groepen = [], isLoading, error } = useSWR("groepen", getAll);
@@ -27,9 +25,9 @@ export default function GroepList() {
 
   return (
     <div>
-      <Dropdown
+      <List
         opties={opties}
-        header="Groepen"
+        header="Kies een groep"
         onSelect={handleGekozenGroep}
       />
       <div>{gekozenGroep && <Groep groep={gekozenGroep} />}</div>
