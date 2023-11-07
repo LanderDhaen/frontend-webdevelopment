@@ -36,7 +36,7 @@ export default function Sidebar() {
           <h5 className="offcanvas-title">Menu</h5>
           <button
             type="button"
-            class="btn-close"
+            className="btn-close"
             data-bs-dismiss="offcanvas"
             aria-label="Close"
             onClick={toonSidebar}

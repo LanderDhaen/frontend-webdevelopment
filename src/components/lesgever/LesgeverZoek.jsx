@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
-import Dropdown from "../extra/Dropdown";
-import List from "../extra/List";
+import Dropdown from "../shared/Dropdown";
+import List from "../shared/List";
 import Lesgever from "./Lesgever";
 import useSWR from "swr";
 import { getAll } from "../../api";

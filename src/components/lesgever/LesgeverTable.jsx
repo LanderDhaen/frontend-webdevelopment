@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Lesgever from "./Lesgever";
 
-export default function LesgeverTable({ lesgevers }) {
+export default function LesgeverTable({ groep, lesgevers }) {
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
 
   const handleGekozenLesgever = (gekozenLesgever) => {

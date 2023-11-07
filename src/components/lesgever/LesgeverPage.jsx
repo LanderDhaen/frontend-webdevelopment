@@ -20,8 +20,6 @@ export default function LesgeverPage() {
     error,
   } = useSWR("lesgevers", getAll);
 
-  console.log(lesgevers);
-
   const handleToonTabel = () => {
     setToonTabel(!toonTabel);
   };

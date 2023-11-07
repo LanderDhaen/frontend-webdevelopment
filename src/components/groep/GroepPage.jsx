@@ -2,7 +2,7 @@ import { useState, useCallback } from "react";
 import Groep from "./Groep";
 import useSWR from "swr";
 import { getAll } from "../../api";
-import List from "../extra/List";
+import List from "../shared/List";
 
 export default function GroepList() {
   const [gekozenGroep, setGekozenGroep] = useState(null);
@@ -30,6 +30,7 @@ export default function GroepList() {
         header="Kies een groep"
         onSelect={handleGekozenGroep}
       />
+      <br />
       <div>{gekozenGroep && <Groep groep={gekozenGroep} />}</div>
     </div>
   );

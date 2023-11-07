@@ -1,5 +1,7 @@
 import { memo, useCallback } from "react";
 import { FaRegTrashCan } from "react-icons/fa6";
+import { getByID } from "../../api";
+import useSWR from "swr";
 
 export default memo(function Lesgever({ lesgever, onDelete }) {
   const handleDelete = useCallback(() => {

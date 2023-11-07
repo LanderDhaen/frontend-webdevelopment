@@ -6,7 +6,7 @@ import {
 } from "react-router-dom";
 
 import { HiHome } from "react-icons/hi";
-import Sidebar from "./components/extra/Sidebar";
+import Sidebar from "./components/shared/Sidebar";
 
 export default function Root() {
   const navigate = useNavigate();
