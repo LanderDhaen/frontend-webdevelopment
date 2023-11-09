@@ -5,7 +5,6 @@ import LesvoorbereidingPage from "./components/lesvoorbereiding/Lesvoorbereiding
 
 export const Home = () => (
   <div>
-    <h1>Home</h1>
     <p>Welkom op het lesgeverplatform van Aqua United</p>
     <ul style={{ listStyle: "none" }}>
       <li>
@@ -33,21 +32,18 @@ export const Over = () => (
 
 export const Lesgevers = () => (
   <div>
-    <h1>Lesgevers</h1>
     <LesgeverPage />
   </div>
 );
 
 export const Groepen = () => (
   <div>
-    <h1>Groepen</h1>
     <GroepPage />
   </div>
 );
 
 export const Lesvoorbereidingen = () => (
   <div>
-    <h1>Lesvoorbereidingen</h1>
     <LesvoorbereidingPage />
   </div>
 );

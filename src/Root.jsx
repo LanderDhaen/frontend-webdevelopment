@@ -7,6 +7,7 @@ import {
 
 import { HiHome } from "react-icons/hi";
 import Sidebar from "./components/shared/Sidebar";
+import Banner from "./components/shared/Banner";
 
 export default function Root() {
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ export default function Root() {
   return (
     <div>
       <Sidebar />
+      <Banner />
       <Outlet />
       <br />
       <button onClick={handleNaarHome}>
