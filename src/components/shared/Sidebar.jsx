@@ -28,7 +28,6 @@ export default function Sidebar() {
       <div
         className={`offcanvas offcanvas-start  ${sidebar ? "show" : ""}`}
         data-bs-scroll="true"
-        tabindex="-1"
         id="offcanvasWithBothOptions"
         aria-labelledby="offcanvasWithBothOptionsLabel"
       >

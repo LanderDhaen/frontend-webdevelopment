@@ -19,7 +19,7 @@ export default function LesvoorbereidingPage() {
   return (
     <div>
       <br />
-      <ul className="list-group list-group-numbered">
+      <ul className="list-group">
         {groepen.map((groep) => (
           <li
             className="list-group-item d-flex justify-content-between align-items-start"

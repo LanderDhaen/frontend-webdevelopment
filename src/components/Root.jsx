@@ -6,8 +6,9 @@ import {
 } from "react-router-dom";
 
 import { HiHome } from "react-icons/hi";
-import Sidebar from "./components/shared/Sidebar";
-import Banner from "./components/shared/Banner";
+import Sidebar from "./shared/Sidebar";
+import Footer from "./shared/Footer";
+import { ChakraProvider } from "@chakra-ui/react";
 
 export default function Root() {
   const navigate = useNavigate();
@@ -17,15 +18,15 @@ export default function Root() {
   };
 
   return (
-    <div>
+    <ChakraProvider>
       <Sidebar />
-      <Banner />
       <Outlet />
       <br />
       <button onClick={handleNaarHome}>
         <HiHome /> | Ga naar home!
       </button>
+      <Footer />
       <ScrollRestoration />
-    </div>
+    </ChakraProvider>
   );
 }

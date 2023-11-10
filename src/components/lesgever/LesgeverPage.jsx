@@ -20,6 +20,15 @@ export default function LesgeverPage() {
     error,
   } = useSWR("lesgevers", getAll);
 
+  const saveLesgever = useCallback((l) => {
+    //  const id = TBD afhankelijk van de database
+    const newLesgever = {
+      naam: l.naam,
+      ...l,
+    };
+    setLesgevers((lesgevers) => lesgevers.concat(newLesgever));
+  }, []);
+
   const handleToonTabel = () => {
     setToonTabel(!toonTabel);
   };

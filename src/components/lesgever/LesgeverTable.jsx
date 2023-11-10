@@ -1,35 +1,36 @@
 import { useState } from "react";
+import { Table, Thead, Tbody, Tr, Th, Td } from "@chakra-ui/react";
 import Lesgever from "./Lesgever";
 
 export default function LesgeverTable({ groep, lesgevers }) {
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
 
-  const handleGekozenLesgever = (gekozenLesgever) => {
-    setGekozenLesgever(gekozenLesgever);
+  const handleGekozenLesgever = (lesgever) => {
+    setGekozenLesgever(lesgever);
   };
 
   return (
     <div>
-      <table>
-        <thead>
-          <tr>
-            <th>Naam</th>
-            <th>Type Lesgever</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table variant="simple">
+        <Thead>
+          <Tr>
+            <Th>Naam</Th>
+            <Th>Type Lesgever</Th>
+          </Tr>
+        </Thead>
+        <Tbody>
           {lesgevers.map((lesgever) => (
-            <tr
+            <Tr
               key={lesgever.lesgever_id}
               onClick={() => handleGekozenLesgever(lesgever)}
               className={gekozenLesgever === lesgever ? "selected" : ""}
             >
-              <td>{lesgever.lesgever_naam}</td>
-              <td>{lesgever.type}</td>
-            </tr>
+              <Td>{lesgever.lesgever_naam}</Td>
+              <Td>{lesgever.type}</Td>
+            </Tr>
           ))}
-        </tbody>
-      </table>
+        </Tbody>
+      </Table>
       <br />
       <div>{gekozenLesgever && <Lesgever lesgever={gekozenLesgever} />}</div>
     </div>

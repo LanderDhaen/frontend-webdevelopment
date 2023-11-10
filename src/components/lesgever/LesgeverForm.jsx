@@ -16,6 +16,9 @@ export default function LesgeverForm() {
     reset,
     formState: { errors },
   } = useForm();
+  // kan hier de currentLesgever values meegeven ipv de useEffect van in voorbeeld
+
+  /* CurrentLesgever ? { values: id: currentLesgever.etc } : {}*/
 
   const onSubmit = useCallback(
     async (data) => {
@@ -140,6 +143,7 @@ export default function LesgeverForm() {
           placeholder="Naam van deze lesgever"
           validation={{ required: " Je dient dit veld in te vullen" }}
           errors={errors}
+          data-cy="naam-input"
         />
         <SelectInput
           label="Groep: "
@@ -159,6 +163,7 @@ export default function LesgeverForm() {
           ]}
           validation={{ required: " Je dient een groep te kiezen" }}
           errors={errors}
+          data-cy="groep-input"
         />
         <DateInput
           label="Geboortedatum: "
@@ -167,6 +172,7 @@ export default function LesgeverForm() {
           placeholder="Geboortedatum van deze lesgever"
           validation={{ required: " Je dient een geboortedatum in te vullen" }}
           errors={errors}
+          data-cy="date-input"
         />
         <SelectInput
           label="Type lesgever: "
@@ -177,6 +183,7 @@ export default function LesgeverForm() {
           opties={["Reserve", "Vast", "Verantwoordelijke", "Redder", "Lesvrij"]}
           validation={{ required: " Je dient een type te kiezen" }}
           errors={errors}
+          data-cy="type-input"
         />
         <TextInput
           label="Aanwezigheidspercentage: "
@@ -185,6 +192,7 @@ export default function LesgeverForm() {
           placeholder="Aanwezigheidspercentage van deze lesgever"
           validation={{ required: " Je dient dit veld in te vullen" }}
           errors={errors}
+          data-cy="aanwezigheidspercentage-input"
         />
         <SelectInput
           label="Diploma: "
@@ -201,6 +209,7 @@ export default function LesgeverForm() {
           ]}
           validation={{ required: "Je dient een diploma te kiezen" }}
           errors={errors}
+          data-cy="diploma-input"
         />
         <TextInput
           label="Email: "
@@ -209,6 +218,7 @@ export default function LesgeverForm() {
           placeholder="Email-adres van deze lesgever"
           validation={{ required: " Je dient een email-adres in te vullen" }}
           errors={errors}
+          data-cy="email-input"
         />
         <TextInput
           label="GSM-nummer: "
@@ -217,6 +227,7 @@ export default function LesgeverForm() {
           placeholder="GSM-nummer van deze lesgever"
           validation={{ required: " Je dient een gsm-nummer in te vullen" }}
           errors={errors}
+          data-cy="GSM-input"
         />
         <TextInput
           label="Groep ID: "
@@ -225,9 +236,14 @@ export default function LesgeverForm() {
           placeholder="Groep ID van deze lesgever"
           validation={{ required: " Je dient dit veld in te vullen" }}
           errors={errors}
+          data-cy="groep_id-input"
         />
         <br />
-        <button type="submit" className="btn btn-primary">
+        <button
+          type="submit"
+          className="btn btn-primary"
+          data-cy="submit-button"
+        >
           Voeg deze lesgever toe aan de database
         </button>
       </form>

@@ -28,7 +28,11 @@ export default memo(function Lesgever({ lesgever, onDelete }) {
           <br />
           <b>GSM:</b> {lesgever.GSM}
           <br />
-          <button className="btn btn-primary" onClick={handleDelete}>
+          <button
+            className="btn btn-primary"
+            onClick={handleDelete}
+            data-cy="removeLesgever"
+          >
             <FaRegTrashCan /> | Verwijder deze lesgever
           </button>
         </p>
