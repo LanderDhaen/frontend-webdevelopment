@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Table, Thead, Tbody, Tr, Th, Td } from "@chakra-ui/react";
-import Lesgever from "./Lesgever";
 
 export default function LesgeverTable({ groep, lesgevers }) {
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
@@ -22,17 +22,22 @@ export default function LesgeverTable({ groep, lesgevers }) {
           {lesgevers.map((lesgever) => (
             <Tr
               key={lesgever.lesgever_id}
-              onClick={() => handleGekozenLesgever(lesgever)}
               className={gekozenLesgever === lesgever ? "selected" : ""}
             >
-              <Td>{lesgever.lesgever_naam}</Td>
+              <Td>
+                <Link
+                  to={{
+                    pathname: `/lesgevers/${lesgever.lesgever_id}`,
+                  }}
+                >
+                  {lesgever.lesgever_naam}
+                </Link>
+              </Td>
               <Td>{lesgever.type}</Td>
             </Tr>
           ))}
         </Tbody>
       </Table>
-      <br />
-      <div>{gekozenLesgever && <Lesgever lesgever={gekozenLesgever} />}</div>
     </div>
   );
 }

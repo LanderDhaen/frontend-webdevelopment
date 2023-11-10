@@ -8,7 +8,8 @@ import {
 import { HiHome } from "react-icons/hi";
 import Sidebar from "./shared/Sidebar";
 import Footer from "./shared/Footer";
-import { ChakraProvider } from "@chakra-ui/react";
+import { ChakraProvider, Divider } from "@chakra-ui/react";
+import { Button } from "@chakra-ui/react";
 
 export default function Root() {
   const navigate = useNavigate();
@@ -21,10 +22,11 @@ export default function Root() {
     <ChakraProvider>
       <Sidebar />
       <Outlet />
-      <br />
-      <button onClick={handleNaarHome}>
-        <HiHome /> | Ga naar home!
-      </button>
+      <Divider variant="unstyled" />
+      <Button onClick={handleNaarHome} leftIcon={<HiHome />}>
+        Naar home
+      </Button>
+      <Divider variant="unstyled" />
       <Footer />
       <ScrollRestoration />
     </ChakraProvider>

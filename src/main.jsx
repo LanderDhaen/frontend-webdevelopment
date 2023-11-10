@@ -17,16 +17,17 @@ import LesvoorbereidingDetail from "./pages/lesvoorbereidingen/LesvoorbereidingD
 
 const router = createBrowserRouter([
   {
+    path: "/",
     element: <Root />,
     children: [
-      { index: true, element: <Root /> },
-      { path: "home", element: <Home /> },
+      { index: true, element: <Home /> },
+      { path: "/", element: <Home /> },
       { path: "over", element: <Over /> },
       {
         path: "lesgevers",
         children: [
           { index: true, element: <LesgeversPage /> },
-          { path: ":lesgevr_naam", element: <LesgeverDetail /> },
+          { path: ":id", element: <LesgeverDetail /> },
           { path: "toevoegen", element: <ToevoegenOfAanpassenLesgever /> },
           {
             path: "aanpassen/:naam",

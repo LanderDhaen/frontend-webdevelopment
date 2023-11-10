@@ -1,6 +1,4 @@
 import { useState, useCallback } from "react";
-import Dropdown from "../shared/Dropdown";
-import List from "../shared/List";
 import Lesgever from "./Lesgever";
 import useSWR from "swr";
 import { getAll } from "../../api";
@@ -48,6 +46,13 @@ export default function LesgeverZoek({ lesgevers }) {
 
   return (
     <div>
+      <h1>Zoek een lesgever</h1>
+    </div>
+  );
+}
+
+/* return (
+    <div>
       <List
         opties={optiesGroepen}
         header="Kies een groep"
@@ -66,4 +71,4 @@ export default function LesgeverZoek({ lesgevers }) {
       {gekozenLesgever && <Lesgever lesgever={gekozenLesgever} />}
     </div>
   );
-}
+} */

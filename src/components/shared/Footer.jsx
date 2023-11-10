@@ -54,7 +54,7 @@ export default function Footer() {
               <FaChevronUp />
             </Flex>
           </MenuButton>
-          <MenuList>
+          <MenuList width="max-content">
             <MenuGroup>
               <MenuItem>
                 <Link to="/lesgevers">Mijn account</Link>

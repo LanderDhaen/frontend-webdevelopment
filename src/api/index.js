@@ -7,9 +7,8 @@ export async function getAll(url) {
   return data.items;
 }
 
-export async function getByID(url, { arg: id }) {
+export async function getByID([url, id]) {
   const { data } = await axios.get(`${baseUrl}/${url}/${id}`);
-
   return data;
 }
 

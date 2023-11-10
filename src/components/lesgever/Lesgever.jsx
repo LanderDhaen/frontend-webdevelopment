@@ -1,42 +1,80 @@
 import { memo, useCallback } from "react";
-import { FaRegTrashCan } from "react-icons/fa6";
-import { getByID } from "../../api";
-import useSWR from "swr";
+import { FaRegTrashAlt } from "react-icons/fa";
+import {
+  Center,
+  Image,
+  Heading,
+  Text,
+  Badge,
+  Button,
+  Stack,
+  Flex,
+} from "@chakra-ui/react";
 
-export default memo(function Lesgever({ lesgever, onDelete }) {
+const Lesgever = memo(({ lesgever, onDelete }) => {
   const handleDelete = useCallback(() => {
     onDelete(lesgever.lesgever_id);
   }, [lesgever.lesgever_id, onDelete]);
 
   return (
-    <div className="card text-center">
-      <img className="card-img-top image-thumbnail" src={lesgever.imageURL} />
-      <div className="card-body">
-        <h2 className="card-title">{lesgever.lesgever_naam}</h2>
-        <p className="card-text">
-          <b>Geboortedatum:</b> {lesgever.geboortedatum}
-          <br />
-          <b>Groep:</b> {lesgever.groep.groep_naam}
-          <br />
-          <b>Type lesgever:</b> {lesgever.type}
-          <br />
-          <b>Aanwezigheidspercentage:</b> {lesgever.aanwezigheidspercentage}%
-          <br />
-          <b>Diploma:</b> {lesgever.diploma}
-          <br />
-          <b>Email:</b> {lesgever.email}
-          <br />
-          <b>GSM:</b> {lesgever.GSM}
-          <br />
-          <button
-            className="btn btn-primary"
+    <Center>
+      <Flex
+        maxW="xl"
+        borderWidth="1px"
+        borderRadius="lg"
+        overflow="hidden"
+        boxShadow="md"
+        p="4"
+        textAlign="center"
+        direction={{ base: "column", sm: "row" }}
+      >
+        <Image
+          src={lesgever.imageURL}
+          alt={lesgever.lesgever_naam}
+          borderRadius="md"
+          mr={{ base: 0, sm: 4 }}
+          mb={{ base: 4, sm: 0 }}
+          maxW={{ base: "100%", sm: "200px" }}
+          objectFit="cover"
+        />
+        <Stack align="start">
+          <Heading as="h2" size="lg" mb="2">
+            {lesgever.lesgever_naam}
+          </Heading>
+          <Text mb="2">
+            <b>Geboortedatum:</b> {lesgever.geboortedatum}
+          </Text>
+          <Text mb="2">
+            <b>Groep:</b>{" "}
+            <Badge colorScheme="green">{lesgever.groep.groep_naam}</Badge>
+          </Text>
+          <Text mb="2">
+            <b>Type lesgever:</b> {lesgever.type}
+          </Text>
+          <Text mb="2">
+            <b>Aanwezigheidspercentage:</b> {lesgever.aanwezigheidspercentage}%
+          </Text>
+          <Text mb="2">
+            <b>Diploma:</b> {lesgever.diploma}
+          </Text>
+          <Text mb="2">
+            <b>Email:</b> {lesgever.email}
+          </Text>
+          <Text mb="2">
+            <b>GSM:</b> {lesgever.GSM}
+          </Text>
+          <Button
+            colorScheme="red"
+            leftIcon={<FaRegTrashAlt />}
             onClick={handleDelete}
-            data-cy="removeLesgever"
+            mt="4"
           >
-            <FaRegTrashCan /> | Verwijder deze lesgever
-          </button>
-        </p>
-      </div>
-    </div>
+            Verwijder deze lesgever
+          </Button>
+        </Stack>
+      </Flex>
+    </Center>
   );
 });
+
+export default Lesgever;
