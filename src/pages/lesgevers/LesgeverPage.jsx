@@ -55,7 +55,9 @@ export default function LesgeverPage() {
             <LesgeverForm saveLesgever={saveLesgever} />
           </TabPanel>
           <TabPanel>
-            <LesgeverZoek lesgevers={lesgevers} />
+            <AsyncData loading={isLoading} error={error}>
+              <LesgeverZoek lesgevers={lesgevers} />
+            </AsyncData>
           </TabPanel>
         </TabPanels>
       </Tabs>

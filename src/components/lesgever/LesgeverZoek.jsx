@@ -1,74 +1,100 @@
-import { useState, useCallback } from "react";
-import Lesgever from "./Lesgever";
-import useSWR from "swr";
-import { getAll } from "../../api";
+import {
+  Box,
+  SimpleGrid,
+  Card,
+  CardHeader,
+  Heading,
+  Image,
+  CardBody,
+  CardFooter,
+  Button,
+  Text,
+  Input,
+  InputGroup,
+  InputLeftElement,
+} from "@chakra-ui/react";
+
+import { SearchIcon } from "@chakra-ui/icons";
+
+import { Link } from "react-router-dom";
+
+import { useEffect, useState } from "react";
+import { useKeyPress } from "react-recipes";
 
 export default function LesgeverZoek({ lesgevers }) {
-  const [gekozenGroep, setGekozenGroep] = useState(null);
-  const [gekozenLesgever, setGekozenLesgever] = useState(null);
+  const [gefilterdeLesgevers, setGefilterdeLesgevers] = useState(lesgevers);
+  const [zoekTerm, setZoekTerm] = useState("");
 
-  const { data: groepen = [], isLoading, error } = useSWR("groepen", getAll);
+  const enterKeyPressed = useKeyPress("Enter");
 
-  const optiesGroepen = groepen.map((groep) => ({
-    id: groep.groep_id,
-    naam: groep.groep_naam,
-  }));
-
-  const handleGekozenGroep = useCallback(
-    (gekozenGroep) => {
-      setGekozenGroep(
-        groepen.find((g) => g.groep_id === parseInt(gekozenGroep))
-      );
-    },
-    [groepen]
-  );
-
-  const handleGekozenLesgever = useCallback(
-    (gekozenLesgever) => {
-      setGekozenLesgever(
-        lesgevers.find((l) => l.lesgever_id === parseInt(gekozenLesgever))
-      );
-    },
-    [lesgevers]
-  );
-
-  const gefilterdeLesgevers = gekozenGroep
-    ? lesgevers.filter(
-        (lesgever) =>
-          lesgever.groep.groep_id === parseInt(gekozenGroep.groep_id)
+  const handleZoekTerm = (value) => {
+    setZoekTerm(value);
+    setGefilterdeLesgevers(
+      lesgevers.filter((lesgever) =>
+        lesgever.lesgever_naam.toLowerCase().includes(zoekTerm.toLowerCase())
       )
-    : [];
+    );
+  };
 
-  const optiesLesgevers = gefilterdeLesgevers.map((lesgever) => ({
-    id: lesgever.lesgever_id,
-    naam: lesgever.lesgever_naam,
-  }));
+  useEffect(() => {
+    if (enterKeyPressed) {
+      handleZoekTerm(zoekTerm);
+    }
+    setZoekTerm("");
+  }, [enterKeyPressed]);
 
   return (
-    <div>
-      <h1>Zoek een lesgever</h1>
-    </div>
+    <Box>
+      <InputGroup mb={4}>
+        <InputLeftElement pointerEvents="none">
+          <SearchIcon color="gray.300" />
+        </InputLeftElement>
+        <Input
+          type="text"
+          placeholder="Zoek een lesgever"
+          value={zoekTerm}
+          onChange={(e) => handleZoekTerm(event.target.value)}
+        />
+      </InputGroup>
+
+      <SimpleGrid
+        templateColumns="repeat(auto-fill, minmax(200px, 1fr))"
+        spacing={4}
+      >
+        {gefilterdeLesgevers.map((lesgever) => (
+          <Card
+            key={lesgever.lesgever_id}
+            variant="elevated"
+            colorScheme="teal"
+            align="center"
+          >
+            <CardHeader>
+              <Heading>
+                <Image
+                  objectFit="cover"
+                  src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
+                  alt="Chakra UI"
+                  borderRadius="lg"
+                />
+              </Heading>
+            </CardHeader>
+            <CardBody>
+              <Text as="u">{lesgever.lesgever_naam}</Text>
+            </CardBody>
+            <CardFooter>
+              <Button>
+                <Link
+                  to={{
+                    pathname: `/lesgevers/${lesgever.lesgever_id}`,
+                  }}
+                >
+                  Geef de details weer!
+                </Link>
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </SimpleGrid>
+    </Box>
   );
 }
-
-/* return (
-    <div>
-      <List
-        opties={optiesGroepen}
-        header="Kies een groep"
-        onSelect={handleGekozenGroep}
-      />
-      <div>
-        {gekozenGroep && (
-          <Dropdown
-            opties={optiesLesgevers}
-            header={`Kies een lesgever uit de ${gekozenGroep.groep_naam}`}
-            onSelect={handleGekozenLesgever}
-          />
-        )}
-      </div>
-      <br />
-      {gekozenLesgever && <Lesgever lesgever={gekozenLesgever} />}
-    </div>
-  );
-} */
