@@ -38,13 +38,13 @@ export default function LesgeverPage() {
         <h1>Lesgevers Aqua United</h1>
         <br />
       </div>
-      <Tabs defaultIndex={0} align="center" variant="unstyled">
+      <Tabs defaultIndex={0} align="center" variant="unstyled" colorScheme="AU">
         <TabList>
           <Tab>Geef alle lesgevers weer</Tab>
           <Tab>Voeg een lesgever toe</Tab>
           <Tab>Zoek een lesgever</Tab>
         </TabList>
-        <TabIndicator mt="-1.5px" height="2px" bg="black" borderRadius="1px" />
+        <TabIndicator mt="-1.5px" height="2px" bg="AU.500" borderRadius="1px" />
         <TabPanels>
           <TabPanel>
             <AsyncData loading={isLoading} error={error}>

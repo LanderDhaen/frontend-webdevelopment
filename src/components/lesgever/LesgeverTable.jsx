@@ -69,7 +69,7 @@ export default function LesgeverTable({ lesgevers }) {
               <Radio
                 key={optie.value}
                 value={optie.value}
-                colorScheme="teal"
+                colorScheme="AU"
                 isChecked={sorteerOptie === optie.value}
               >
                 {optie.label}

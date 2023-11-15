@@ -9,7 +9,7 @@ export default function Broodkruimels() {
     .filter((segment) => segment !== "");
 
   return (
-    <Breadcrumb spacing="8px" separator={<ChevronRightIcon color="gray.500" />}>
+    <Breadcrumb spacing="8px" separator={<ChevronRightIcon color="AU.500" />}>
       <BreadcrumbItem>
         <BreadcrumbLink as={Link} to="/">
           Home

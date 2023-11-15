@@ -37,8 +37,8 @@ export default function LesgeverTableRow({
           <PopoverTrigger>
             <span>{lesgever.groep.groep_naam}</span>
           </PopoverTrigger>
-          <PopoverContent color="white" bg="#08b8a9" alignItems="center">
-            <PopoverArrow bg="#08b8a9" />
+          <PopoverContent color="white" bg="AU.500" alignItems="center">
+            <PopoverArrow bg="AU.500" />
             <PopoverBody align="center">
               {lesgever.groep.beschrijving}
             </PopoverBody>

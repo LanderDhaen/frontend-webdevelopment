@@ -10,6 +10,7 @@ import Sidebar from "./shared/Sidebar";
 import Footer from "./shared/Footer";
 import { ChakraProvider, Divider } from "@chakra-ui/react";
 import { Button } from "@chakra-ui/react";
+import { extendTheme } from "@chakra-ui/react";
 
 export default function Root() {
   const navigate = useNavigate();
@@ -18,8 +19,16 @@ export default function Root() {
     navigate("/", { replace: true });
   };
 
+  const theme = extendTheme({
+    colors: {
+      AU: {
+        500: "#08b8a9",
+      },
+    },
+  });
+
   return (
-    <ChakraProvider>
+    <ChakraProvider theme={theme}>
       <Sidebar />
       <Outlet />
       <Divider variant="unstyled" />

@@ -46,7 +46,7 @@ const Lesgever = memo(({ lesgever, onDelete }) => {
           </Text>
           <Text mb="2">
             <b>Groep:</b>{" "}
-            <Badge colorScheme="green">{lesgever.groep.groep_naam}</Badge>
+            <Badge colorScheme="AU">{lesgever.groep.groep_naam}</Badge>
           </Text>
           <Text mb="2">
             <b>Type lesgever:</b> {lesgever.type}

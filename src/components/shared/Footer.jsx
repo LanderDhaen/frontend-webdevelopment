@@ -23,7 +23,7 @@ export default function Footer() {
   };
 
   return (
-    <Box className="banner" p="2" boxShadow="md" backgroundColor="#08b8a9">
+    <Box className="banner" p="2" boxShadow="md" backgroundColor="AU.500">
       <Flex width="100%" align="center">
         {/* Logo */}
         <Box className="banner-logo" mr="10">
