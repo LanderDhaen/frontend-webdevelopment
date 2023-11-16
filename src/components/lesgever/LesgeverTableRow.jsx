@@ -9,7 +9,10 @@ import {
   PopoverArrow,
   PopoverFooter,
   useDisclosure,
+  Box,
 } from "@chakra-ui/react";
+
+import Aanwezigheidsbadge from "../shared/Aanwezigheidsbadge";
 
 export default function LesgeverTableRow({
   lesgever,
@@ -24,13 +27,20 @@ export default function LesgeverTableRow({
       className={gekozenLesgever === lesgever ? "selected" : ""}
     >
       <Td>
-        <Link
-          to={{
-            pathname: `/lesgevers/${lesgever.lesgever_id}`,
-          }}
-        >
-          {lesgever.lesgever_naam}
-        </Link>
+        <Box display="flex" alignItems="center">
+          <Link
+            to={{
+              pathname: `/lesgevers/${lesgever.lesgever_id}`,
+            }}
+          >
+            {lesgever.lesgever_naam}
+          </Link>
+          <Box ml={2}>
+            <Aanwezigheidsbadge
+              aanwezigheidspercentage={lesgever.aanwezigheidspercentage}
+            />
+          </Box>
+        </Box>
       </Td>
       <Td cursor="pointer" onMouseEnter={onOpen} onMouseLeave={onClose}>
         <Popover isOpen={isOpen} placement="right">
