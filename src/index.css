@@ -71,3 +71,27 @@ button:focus-visible {
   color: #08b8a9;
   font-weight: bold;
 }
+
+hometab {
+  background-color: white;
+  color: #000000;
+  border-radius: 10em;
+  font-size: 15px;
+  padding: 1em 2em;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  border: 2px solid #08b8a9;
+  box-shadow: 0 0 0 0 #08b8a9;
+  margin-inline: 3px;
+}
+
+hometab:hover {
+  transform: translateY(-4px) translateX(-2px);
+  box-shadow: 2px 5px 0 0 #08b8a9;
+  font-weight: bolder;
+}
+
+hometab:active {
+  transform: translateY(2px) translateX(1px);
+  box-shadow: 0 0 0 0 #08b8a9;
+}

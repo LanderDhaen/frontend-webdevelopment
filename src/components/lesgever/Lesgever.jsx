@@ -19,7 +19,7 @@ const Lesgever = memo(({ lesgever, onDelete }) => {
   return (
     <Center>
       <Flex
-        maxW="xl"
+        width="700px"
         borderWidth="1px"
         borderRadius="lg"
         overflow="hidden"
@@ -29,12 +29,12 @@ const Lesgever = memo(({ lesgever, onDelete }) => {
         direction={{ base: "column", sm: "row" }}
       >
         <Image
-          src={lesgever.imageURL}
+          src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
           alt={lesgever.lesgever_naam}
           borderRadius="md"
           mr={{ base: 0, sm: 4 }}
           mb={{ base: 4, sm: 0 }}
-          maxW={{ base: "100%", sm: "200px" }}
+          maxW={{ base: "100%", sm: "300px" }}
           objectFit="cover"
         />
         <Stack align="start">
