@@ -14,6 +14,7 @@ import {
   MenuDivider,
 } from "@chakra-ui/react";
 import { FaUserCircle, FaChevronUp } from "react-icons/fa";
+import logo from "../../assets/images/Logo.png";
 
 export default function Footer() {
   const [toonDropdown, setToonDropdown] = useState(false);
@@ -24,18 +25,11 @@ export default function Footer() {
 
   return (
     <Box className="banner" p="2" boxShadow="md" backgroundColor="AU.500">
-      <Flex width="100%" align="center">
-        {/* Logo */}
+      <Flex alignItems="center" justifyContent="space-between">
         <Box className="banner-logo" mr="10">
-          <Image
-            src="C:\Users\lande\OneDrive\Documenten\HoGent\2e Bachelor\Front-End\2324-frontendweb-LanderDhaen\src\assets\images\Logo.png"
-            alt="Logo"
-          />
+          <Image boxSize="50px" objectFit="contain" src={logo} alt="Logo" />
         </Box>
-
         <Spacer />
-
-        {/* Right Side - Account Placeholder */}
         <Menu
           isOpen={toonDropdown}
           onClose={() => setToonDropdown(false)}

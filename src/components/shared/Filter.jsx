@@ -10,7 +10,7 @@ import {
 
 export default function Filter({ placeholder, onChange, value, opties }) {
   return (
-    <VStack align="start" spacing={4} mb={4}>
+    <VStack align="start" spacing={4} ml={4} mb={4}>
       <FormControl>
         <Text alignContent="center" mb={1}>
           {placeholder}

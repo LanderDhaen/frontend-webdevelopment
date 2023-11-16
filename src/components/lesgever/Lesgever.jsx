@@ -11,6 +11,8 @@ import {
   Flex,
 } from "@chakra-ui/react";
 
+import logo from "../../assets/images/Logo.png";
+
 const Lesgever = memo(({ lesgever, onDelete }) => {
   const handleDelete = useCallback(() => {
     onDelete(lesgever.lesgever_id);
@@ -29,14 +31,16 @@ const Lesgever = memo(({ lesgever, onDelete }) => {
         direction={{ base: "column", sm: "row" }}
       >
         <Image
-          src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80"
-          alt={lesgever.lesgever_naam}
-          borderRadius="md"
+          src={logo}
+          alt={logo}
+          borderRadius="lg"
           mr={{ base: 0, sm: 4 }}
           mb={{ base: 4, sm: 0 }}
           maxW={{ base: "100%", sm: "300px" }}
-          objectFit="cover"
+          maxH={{ base: "300px", sm: "auto" }}
+          objectFit="contain"
         />
+
         <Stack align="start">
           <Heading as="h2" size="lg" mb="2">
             {lesgever.lesgever_naam}
