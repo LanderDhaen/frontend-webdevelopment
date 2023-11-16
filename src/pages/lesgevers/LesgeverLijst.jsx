@@ -1,0 +1,25 @@
+import useSWR from "swr";
+import { getAll } from "../../api";
+import AsyncData from "../../components/AsyncData";
+import Broodkruimels from "../../components/shared/Broodkruimels";
+import LesgeverTable from "../../components/lesgever/LesgeverTable";
+import LesgeverTabs from "../../components/shared/LesgeverTabs";
+
+export default function LesgeverZoek() {
+  const {
+    data: lesgevers = [],
+    isLoading,
+    error,
+  } = useSWR("lesgevers", getAll);
+
+  return (
+    <div>
+      <Broodkruimels />
+      <LesgeverTabs index={0} />
+      <br />
+      <AsyncData loading={isLoading} error={error}>
+        <LesgeverTable lesgevers={lesgevers} />
+      </AsyncData>
+    </div>
+  );
+}

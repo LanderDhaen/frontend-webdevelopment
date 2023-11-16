@@ -22,6 +22,7 @@ export default function Root() {
   const theme = extendTheme({
     colors: {
       AU: {
+        100: "#f5f5f5",
         500: "#08b8a9",
       },
     },

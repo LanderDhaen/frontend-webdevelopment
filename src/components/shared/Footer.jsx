@@ -27,7 +27,10 @@ export default function Footer() {
       <Flex width="100%" align="center">
         {/* Logo */}
         <Box className="banner-logo" mr="10">
-          <Image src="https://via.placeholder.com/50" alt="Logo" />
+          <Image
+            src="C:\Users\lande\OneDrive\Documenten\HoGent\2e Bachelor\Front-End\2324-frontendweb-LanderDhaen\src\assets\images\Logo.png"
+            alt="Logo"
+          />
         </Box>
 
         <Spacer />

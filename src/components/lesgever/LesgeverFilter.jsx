@@ -25,7 +25,7 @@ import { useKeyPress } from "react-recipes";
 
 import Filter from "../shared/Filter";
 
-export default function LesgeverZoek({ lesgevers }) {
+export default function LesgeverFilter({ lesgevers }) {
   const [gefilterdeLesgevers, setGefilterdeLesgevers] = useState(lesgevers);
   const [zoekTerm, setZoekTerm] = useState("");
   const [gekozenTypes, setGekozenTypes] = useState([]);
@@ -33,11 +33,6 @@ export default function LesgeverZoek({ lesgevers }) {
   const [gekozenGroepen, setGekozenGroepen] = useState([]);
 
   const enterKeyPressed = useKeyPress("Enter");
-
-  console.log(gekozenTypes);
-  console.log(gekozenDiplomas);
-  console.log(gekozenGroepen);
-  console.log(gefilterdeLesgevers);
 
   const handleZoekTerm = (value) => {
     setZoekTerm(value);
