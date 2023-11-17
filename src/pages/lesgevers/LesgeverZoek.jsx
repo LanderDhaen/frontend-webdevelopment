@@ -3,7 +3,7 @@ import { getAll } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
 import LesgeverFilter from "../../components/lesgever/LesgeverFilter";
-import LesgeverTabs from "../../components/shared/LesgeverTabs";
+import LesgeverTabs from "../../components/lesgever/LesgeverTabs";
 
 export default function LesgeverZoek() {
   const {

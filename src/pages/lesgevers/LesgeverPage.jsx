@@ -1,15 +1,40 @@
+import { Link } from "react-router-dom";
+import {
+  Box,
+  Heading,
+  Tabs,
+  TabList,
+  Tab,
+  Center,
+  Divider,
+} from "@chakra-ui/react";
 import Broodkruimels from "../../components/shared/Broodkruimels";
-import LesgeverTabs from "../../components/shared/LesgeverTabs";
 
 export default function LesgeverPage() {
   return (
-    <div>
+    <Box>
       <Broodkruimels />
-      <div>
-        <h1>Lesgevers Aqua United</h1>
-        <br />
-      </div>
-      <LesgeverTabs index={0} />
-    </div>
+      <Center h="100vh">
+        <Box p="4" textAlign="center">
+          <Heading as="h1" fontSize="2xl" mb="4">
+            Lesgevers Aqua United
+          </Heading>
+          <Divider mb="4" borderColor="AU.500" borderWidth={1} />
+          <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
+            <TabList>
+              <hometab>
+                <Link to="/lesgevers/lijst">Alle lesgevers</Link>
+              </hometab>
+              <hometab>
+                <Link to="/lesgevers/toevoegen">Voeg een lesgever toe</Link>
+              </hometab>
+              <hometab>
+                <Link to="/lesgevers/zoeken">Zoek een lesgever</Link>
+              </hometab>
+            </TabList>
+          </Tabs>
+        </Box>
+      </Center>
+    </Box>
   );
 }

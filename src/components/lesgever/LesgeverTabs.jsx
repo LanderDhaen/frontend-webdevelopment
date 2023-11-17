@@ -18,7 +18,7 @@ export default function LesgeverTabs({ index }) {
         </Button>
         <Button
           as={Link}
-          to="/lesgevers/zoeken"
+          to="/lesgevers/toevoegen"
           borderBottom="2px"
           borderColor={index === 1 ? "AU.500" : "transparent"}
           _hover={{ bg: "white" }}

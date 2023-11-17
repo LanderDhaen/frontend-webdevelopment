@@ -3,6 +3,8 @@ import useSWR from "swr";
 import { getByID, getAll } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import LesgeverForm from "../../components/lesgever/LesgeverForm";
+import LesgeverTabs from "../../components/lesgever/LesgeverTabs";
+import Broodkruimels from "../../components/shared/Broodkruimels";
 
 export default function ToevoegenOfAanpassenLesgever() {
   const { id } = useParams();
@@ -21,7 +23,8 @@ export default function ToevoegenOfAanpassenLesgever() {
 
   return (
     <div>
-      <h1>Lesgever toevoegen of aanpassen</h1>
+      <Broodkruimels />
+      <LesgeverTabs index={1} />
       <AsyncData
         loading={lesgeverLoading || groepenLoading}
         error={lesgeverError || groepenError}
