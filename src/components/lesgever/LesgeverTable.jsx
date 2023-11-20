@@ -9,6 +9,8 @@ export default function LesgeverTable({ lesgevers }) {
   const [sorteerOptie, setSorteerOptie] = useState("lesgever_naam");
   const toast = useToast();
 
+  console.log(sorteerOptie);
+
   const handleGekozenLesgever = (lesgever) => {
     setGekozenLesgever(lesgever);
   };
@@ -25,26 +27,49 @@ export default function LesgeverTable({ lesgevers }) {
   const sorteerOpties = [
     { label: "Naam", value: "lesgever_naam" },
     { label: "Groep", value: "groep.id" },
-    { label: "Type lesgever", value: "type" },
+    { label: "Type Lesgever", value: "type" },
     { label: "Diploma", value: "diploma" },
   ];
 
   const gesorteerdeLesgevers = [...lesgevers].sort((a, b) => {
-    if (a[sorteerOptie] < b[sorteerOptie]) {
-      return -1;
-    } else if (a[sorteerOptie] > b[sorteerOptie]) {
-      return 1;
+    if (sorteerOptie === "type") {
+      const types = {
+        Lesvrij: 1,
+        Redder: 2,
+        Verantwoordelijke: 3,
+        "Vaste lesgever": 4,
+        "Reserve lesgever": 5,
+      };
+
+      return (
+        types[a[sorteerOptie]] - types[b[sorteerOptie]] ||
+        a.lesgever_id - b.lesgever_id
+      );
+    } else if (sorteerOptie === "diploma") {
+      const diploma = {
+        Redder: 1,
+        "Leerkracht LO": 2,
+        Initiator: 3,
+        Animator: 4,
+        Geen: 5,
+      };
+
+      return (
+        diploma[a[sorteerOptie]] - diploma[b[sorteerOptie]] ||
+        a.lesgever_id - b.lesgever_id
+      );
+    } else if (sorteerOptie === "lesgever_naam") {
+      return (
+        a[sorteerOptie].localeCompare(b[sorteerOptie]) ||
+        a.lesgever_id - b.lesgever_id
+      );
+    } else if (sorteerOptie === "groep") {
+      return (
+        a.groep.groep_id - b.groep.groep_id || a.lesgever_id - b.lesgever_id
+      );
+    } else {
+      return a[sorteerOptie] - b[sorteerOptie] || a.lesgever_id - b.lesgever_id;
     }
-
-    // Sorteren op lesgever_id als waarden gelijk zijn.
-
-    if (a["lesgever_id"] < b["lesgever_id"]) {
-      return -1;
-    } else if (a["lesgever_id"] > b["lesgever_id"]) {
-      return 1;
-    }
-
-    return 0;
   });
 
   const toonToast = (message) => {
