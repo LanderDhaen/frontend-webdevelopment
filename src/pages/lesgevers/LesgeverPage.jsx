@@ -1,13 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-  Box,
-  Heading,
-  Tabs,
-  TabList,
-  Tab,
-  Center,
-  Divider,
-} from "@chakra-ui/react";
+import { Box, Heading, Tabs, TabList, Center, Divider } from "@chakra-ui/react";
 import Broodkruimels from "../../components/shared/Broodkruimels";
 
 export default function LesgeverPage() {

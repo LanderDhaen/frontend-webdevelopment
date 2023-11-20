@@ -50,9 +50,8 @@ const router = createBrowserRouter([
         path: "lesvoorbereidingen",
         children: [
           { index: true, element: <LesvoorbereidingenPage /> },
-          { path: ":groep_naam", element: <LesvoorbereidingenDetail /> },
           {
-            path: ":groep_naam/:lesvoorbereiding_id",
+            path: ":lesvoorbereiding_id",
             element: <LesvoorbereidingDetail />,
           },
         ],

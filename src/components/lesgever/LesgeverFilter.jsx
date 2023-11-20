@@ -93,80 +93,81 @@ export default function LesgeverFilter({ lesgevers }) {
   };
 
   return (
-    <Flex>
-      <VStack align="start" spacing={4} mr={8}>
-        <Filter
-          placeholder="Selecteer een type"
-          onChange={(checkboxes) => setGekozenTypes(checkboxes)}
-          value={gekozenTypes}
-          opties={types}
-        />
-        <Filter
-          placeholder="Selecteer een diploma"
-          onChange={(checkboxes) => setGekozenDiplomas(checkboxes)}
-          value={gekozenDiplomas}
-          opties={diplomas}
-        />
-        <Filter
-          placeholder="Selecteer een groep"
-          onChange={(checkboxes) => setGekozenGroepen(checkboxes)}
-          value={gekozenGroepen}
-          opties={groepen}
-        />
-      </VStack>
-
-      <Box>
-        <InputGroup mb={4}>
-          <InputLeftElement pointerEvents="none">
-            <SearchIcon color="AU.500" />
-          </InputLeftElement>
-          <Input
-            type="text"
-            placeholder="Zoek een lesgever"
-            value={zoekTerm}
-            onChange={(e) => handleZoekTerm(event.target.value)}
+    <Box width="100%">
+      <Flex>
+        <VStack align="start" spacing={4} mr={8}>
+          <Filter
+            placeholder="Selecteer een type"
+            onChange={(checkboxes) => setGekozenTypes(checkboxes)}
+            value={gekozenTypes}
+            opties={types}
           />
-        </InputGroup>
+          <Filter
+            placeholder="Selecteer een diploma"
+            onChange={(checkboxes) => setGekozenDiplomas(checkboxes)}
+            value={gekozenDiplomas}
+            opties={diplomas}
+          />
+          <Filter
+            placeholder="Selecteer een groep"
+            onChange={(checkboxes) => setGekozenGroepen(checkboxes)}
+            value={gekozenGroepen}
+            opties={groepen}
+          />
+        </VStack>
 
-        <SimpleGrid
-          templateColumns="repeat(auto-fill, minmax(200px, 1fr))"
-          spacing={4}
-        >
-          {gefilterdeLesgevers.map((lesgever) => (
-            <Card
-              key={lesgever.lesgever_id}
-              variant="elevated"
-              colorScheme="AU"
-              align="center"
-            >
-              <CardHeader>
-                <Heading>
-                  <Image
-                    objectFit="cover"
-                    src={logo}
-                    alt="Chakra UI"
-                    borderRadius="lg"
-                  />
-                </Heading>
-              </CardHeader>
-              <CardBody>
-                <Text as="u">{lesgever.lesgever_naam}</Text>
-              </CardBody>
-              <CardFooter>
-                <Button colorScheme="AU">
-                  <Link
-                    to={{
-                      pathname: `/lesgevers/${lesgever.lesgever_id}`,
-                    }}
-                  >
-                    Geef de details weer!
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </SimpleGrid>
-      </Box>
-    </Flex>
+        <Box width="100%" mr={5}>
+          <InputGroup mb={4}>
+            <InputLeftElement pointerEvents="none">
+              <SearchIcon color="AU.500" />
+            </InputLeftElement>
+            <Input
+              type="text"
+              placeholder="Zoek een lesgever"
+              value={zoekTerm}
+              onChange={(e) => handleZoekTerm(e.target.value)}
+            />
+          </InputGroup>
+          <SimpleGrid
+            templateColumns="repeat(auto-fill, minmax(200px, 1fr))"
+            spacing={4}
+          >
+            {gefilterdeLesgevers.map((lesgever) => (
+              <Card
+                key={lesgever.lesgever_id}
+                variant="elevated"
+                colorScheme="AU"
+                align="center"
+              >
+                <CardHeader>
+                  <Heading>
+                    <Image
+                      objectFit="cover"
+                      src={logo}
+                      alt="Chakra UI"
+                      borderRadius="lg"
+                    />
+                  </Heading>
+                </CardHeader>
+                <CardBody>
+                  <Text as="u">{lesgever.lesgever_naam}</Text>
+                </CardBody>
+                <CardFooter>
+                  <Button colorScheme="AU">
+                    <Link
+                      to={{
+                        pathname: `/lesgevers/${lesgever.lesgever_id}`,
+                      }}
+                    >
+                      Geef de details weer!
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </SimpleGrid>
+        </Box>
+      </Flex>
+    </Box>
   );
 }
