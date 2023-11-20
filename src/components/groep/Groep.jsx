@@ -1,8 +1,6 @@
-import { getByGroepId } from "../../api";
-import useSWR from "swr";
 import LesgeverTable from "../lesgever/LesgeverTable";
 
-export default function Groep({ groep }, { lesgevers }) {
+export default function Groep({ groep, lesgevers }) {
   return (
     <div className="card-body">
       <br />

@@ -12,8 +12,8 @@ export async function getByID([url, id]) {
   return data;
 }
 
-export async function getByGroepId([url, id]) {
-  const { data } = await axios.get(`${baseUrl}/${url}/${id}/lesgevers`);
+export async function getByGroepId([url, id, parameter]) {
+  const { data } = await axios.get(`${baseUrl}/${url}/${id}/${parameter}`);
 
   return data;
 }
