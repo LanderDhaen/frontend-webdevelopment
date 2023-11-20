@@ -8,7 +8,7 @@ export default function Aanwezigheidsbadge({ aanwezigheidspercentage }) {
 
   if (aanwezigheidspercentage > 90) {
     badgeColor = "AU";
-    badgeText = "Zeer aanwezig";
+    badgeText = "Veel aanwezig";
     badgeIcon = <StarIcon />;
   }
 

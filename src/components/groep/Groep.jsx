@@ -2,13 +2,7 @@ import { getByGroepId } from "../../api";
 import useSWR from "swr";
 import LesgeverTable from "../lesgever/LesgeverTable";
 
-export default function Groep({ groep }) {
-  const {
-    data: lesgevers = [],
-    isLoading,
-    error,
-  } = useSWR(["groepen", groep.groep_id], getByGroepId);
-
+export default function Groep({ groep }, { lesgevers }) {
   return (
     <div className="card-body">
       <br />

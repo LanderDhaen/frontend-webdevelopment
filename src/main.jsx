@@ -43,7 +43,7 @@ const router = createBrowserRouter([
         path: "groepen",
         children: [
           { index: true, element: <GroepenPage /> },
-          { path: ":groep_naam", element: <GroepDetail /> },
+          { path: ":id", element: <GroepDetail /> },
         ],
       },
       {

@@ -19,7 +19,7 @@ export default function LesgeverPage() {
           <Heading as="h1" fontSize="2xl" mb="4">
             Lesgevers Aqua United
           </Heading>
-          <Divider mb="4" borderColor="AU.500" borderWidth={1} />
+          <Divider mb="4" borderColor="AU.500" borderBottomWidth={2} />
           <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
             <TabList>
               <hometab>
