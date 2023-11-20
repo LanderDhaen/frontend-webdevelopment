@@ -20,10 +20,6 @@ export default function GroepDetail() {
     errorLesgevers,
   } = useSWR(id ? ["groepen", id, "lesgevers"] : null, getByGroepId);
 
-  console.log(groep);
-  console.log(id);
-  console.log(lesgevers);
-
   return (
     <div>
       <Broodkruimels />

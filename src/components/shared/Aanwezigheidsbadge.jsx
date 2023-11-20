@@ -13,7 +13,7 @@ export default function Aanwezigheidsbadge({ aanwezigheidspercentage }) {
   }
 
   return (
-    <Tag colorScheme={badgeColor} variant="solid">
+    <Tag colorScheme={badgeColor} variant="solid" ml={2}>
       <TagLabel>{badgeText}</TagLabel>
       <TagRightIcon>{badgeIcon}</TagRightIcon>
     </Tag>

@@ -25,6 +25,7 @@ export default function Root() {
         100: "#f5f5f5",
         500: "#08b8a9",
       },
+      black: "#000000",
     },
   });
 

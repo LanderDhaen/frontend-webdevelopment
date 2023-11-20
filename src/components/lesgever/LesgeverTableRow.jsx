@@ -13,6 +13,7 @@ import {
 } from "@chakra-ui/react";
 
 import Aanwezigheidsbadge from "../shared/Aanwezigheidsbadge";
+import GroepAvatar from "../shared/GroepAvatar";
 
 export default function LesgeverTableRow({
   lesgever,
@@ -28,18 +29,19 @@ export default function LesgeverTableRow({
     >
       <Td>
         <Box display="flex" alignItems="center">
+          <GroepAvatar id={lesgever.groep.groep_id} />
           <Link
             to={{
               pathname: `/lesgevers/${lesgever.lesgever_id}`,
             }}
           >
-            {lesgever.lesgever_naam}
+            <Box ml={2}>
+              {lesgever.lesgever_naam}
+              <Aanwezigheidsbadge
+                aanwezigheidspercentage={lesgever.aanwezigheidspercentage}
+              />
+            </Box>
           </Link>
-          <Box ml={2}>
-            <Aanwezigheidsbadge
-              aanwezigheidspercentage={lesgever.aanwezigheidspercentage}
-            />
-          </Box>
         </Box>
       </Td>
       <Td cursor="pointer" onMouseEnter={onOpen} onMouseLeave={onClose}>

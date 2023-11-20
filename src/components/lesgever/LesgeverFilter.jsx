@@ -25,6 +25,7 @@ import { useKeyPress } from "react-recipes";
 
 import Filter from "../shared/Filter";
 import logo from "../../assets/images/Logo.png";
+import GroepAvatar from "../shared/GroepAvatar";
 
 export default function LesgeverFilter({ lesgevers }) {
   const [gefilterdeLesgevers, setGefilterdeLesgevers] = useState(lesgevers);
@@ -129,7 +130,7 @@ export default function LesgeverFilter({ lesgevers }) {
             />
           </InputGroup>
           <SimpleGrid
-            templateColumns="repeat(auto-fill, minmax(200px, 1fr))"
+            templateColumns="repeat(auto-fill, minmax(300px, 1fr))"
             spacing={4}
           >
             {gefilterdeLesgevers.map((lesgever) => (
@@ -150,7 +151,10 @@ export default function LesgeverFilter({ lesgevers }) {
                   </Heading>
                 </CardHeader>
                 <CardBody>
-                  <Text as="u">{lesgever.lesgever_naam}</Text>
+                  <Box display="flex" alignItems="center">
+                    <GroepAvatar id={lesgever.groep.groep_id} />
+                    {lesgever.lesgever_naam}
+                  </Box>
                 </CardBody>
                 <CardFooter>
                   <Button colorScheme="AU">

@@ -61,11 +61,11 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
       let les =
         gekozenLessen.length === 0
           ? true
-          : gekozenLessen.includes(lesvoorbereiding.les_id);
+          : gekozenLessen.includes(`Les ${lesvoorbereiding.les_id}`);
       let groep =
         gekozenGroepen.length === 0
           ? true
-          : gekozenGroepen.includes(lesvoorbereiding.groep_id);
+          : gekozenGroepen.includes(lesvoorbereiding.groep.groep_naam);
 
       return les && groep;
     });
@@ -106,8 +106,6 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
     "Walrussen",
     "Orka's",
     "Dolfijnen",
-    "Redders",
-    "Losse lesgevers",
   ];
 
   return (
@@ -162,9 +160,7 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
                     />
                   </Heading>
                 </CardHeader>
-                <CardBody>
-                  <Text as="u">{lesvoorbereiding.lesvoorbereiding_naam}</Text>
-                </CardBody>
+                <CardBody>{lesvoorbereiding.lesvoorbereiding_naam}</CardBody>
                 <CardFooter>
                   <Button colorScheme="AU">
                     <Link
