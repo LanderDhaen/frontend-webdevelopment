@@ -1,24 +1,9 @@
-import {
-  Outlet,
-  ScrollRestoration,
-  useNavigate,
-  NavLink,
-} from "react-router-dom";
-
-import { HiHome } from "react-icons/hi";
-import Sidebar from "./shared/Sidebar";
-import Footer from "./shared/Footer";
-import { ChakraProvider, Divider } from "@chakra-ui/react";
-import { Button } from "@chakra-ui/react";
+import { Outlet, ScrollRestoration } from "react-router-dom";
+import Header from "./shared/Header";
+import { ChakraProvider, Flex } from "@chakra-ui/react";
 import { extendTheme } from "@chakra-ui/react";
 
 export default function Root() {
-  const navigate = useNavigate();
-
-  const handleNaarHome = () => {
-    navigate("/", { replace: true });
-  };
-
   const theme = extendTheme({
     colors: {
       AU: {
@@ -31,15 +16,11 @@ export default function Root() {
 
   return (
     <ChakraProvider theme={theme}>
-      <Sidebar />
-      <Outlet />
-      <Divider variant="unstyled" />
-      <Button onClick={handleNaarHome} leftIcon={<HiHome />}>
-        Naar home
-      </Button>
-      <Divider variant="unstyled" />
-      <Footer />
-      <ScrollRestoration />
+      <Flex flexDirection="column" minHeight="100vh">
+        <Header />
+        <Outlet />
+        <ScrollRestoration />
+      </Flex>
     </ChakraProvider>
   );
 }

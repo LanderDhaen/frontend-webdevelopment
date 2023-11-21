@@ -16,7 +16,7 @@ export default function GroepPage() {
   return (
     <Box>
       <Broodkruimels />
-      <Center h="100vh">
+      <Center>
         <Box p="4" textAlign="center">
           <Heading as="h1" fontSize="2xl" mb="4">
             Lesgevers Aqua United

@@ -1,90 +1,106 @@
 import { useState } from "react";
-import { NavLink, ScrollRestoration } from "react-router-dom";
-import { HiBars4 } from "react-icons/hi2";
+import { HamburgerIcon } from "@chakra-ui/icons";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerHeader,
+  DrawerOverlay,
+  DrawerContent,
+  DrawerCloseButton,
+  IconButton,
+  ListItem,
+  UnorderedList,
+  Box,
+} from "@chakra-ui/react";
+import SidebarLink from "./SidebarLink";
 
 export default function Sidebar() {
-  const [sidebar, setSidebar] = useState(false);
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   const toonSidebar = () => {
-    setSidebar(!sidebar);
+    setSidebarOpen(!isSidebarOpen);
   };
 
-  return (
-    <div>
-      <button
-        data-bs-toggle="offcanvas"
-        data-bs-target="#offcanvasWithBothOptions"
-        aria-controls="offcanvasWithBothOptions"
-        onClick={toonSidebar}
-        style={{
-          position: "fixed",
-          left: 0,
-          top: 0,
-        }}
-      >
-        <HiBars4 />
-      </button>
+  const lesgevers = [
+    { link: "lijst", text: "Alle lesgevers" },
+    { link: "toevoegen", text: "Lesgever toevoegen" },
+    { link: "zoeken", text: "Lesgever zoeken" },
+  ];
 
-      <div
-        className={`offcanvas offcanvas-start  ${sidebar ? "show" : ""}`}
-        data-bs-scroll="true"
-        id="offcanvasWithBothOptions"
-        aria-labelledby="offcanvasWithBothOptionsLabel"
+  const groepen = [
+    { groep_id: 1, groep_naam: "Eendjes" },
+    { groep_id: 2, groep_naam: "Pinguïns" },
+    { groep_id: 3, groep_naam: "Waterschildpadden" },
+    { groep_id: 4, groep_naam: "Otters" },
+    { groep_id: 5, groep_naam: "Walrussen" },
+    { groep_id: 6, groep_naam: "Orka's" },
+    { groep_id: 7, groep_naam: "Dolfijnen" },
+    { groep_id: 8, groep_naam: "Losse lesgevers" },
+    { groep_id: 9, groep_naam: "Redders" },
+  ];
+
+  return (
+    <>
+      <IconButton
+        onClick={toonSidebar}
+        variant={"ghost"}
+        size={"lg"}
+        cursor={"pointer"}
+        icon={<HamburgerIcon color="AU.500" />}
+      />
+      <Drawer
+        placement="left"
+        onClose={toonSidebar}
+        isOpen={isSidebarOpen}
+        size="xs"
       >
-        <div className="offcanvas-header text-center">
-          <h5 className="offcanvas-title">Menu</h5>
-          <button
-            type="button"
-            className="btn-close"
-            data-bs-dismiss="offcanvas"
-            aria-label="Close"
-            onClick={toonSidebar}
-          ></button>
-        </div>
-        <div className="offcanvas-body">
-          <nav>
-            <ul style={{ listStyle: "none" }}>
-              <li>
-                <NavLink to="/" className="nav-link" onClick={toonSidebar}>
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/over" className="nav-link" onClick={toonSidebar}>
-                  Over ons
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/lesgevers"
-                  className="nav-link"
-                  onClick={toonSidebar}
-                >
-                  Lesgevers
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/groepen"
-                  className="nav-link"
-                  onClick={toonSidebar}
-                >
-                  Groepen
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/lesvoorbereidingen"
-                  className="nav-link"
-                  onClick={toonSidebar}
-                >
+        <DrawerOverlay />
+        <DrawerContent color="black">
+          <DrawerCloseButton />
+          <DrawerHeader borderBottomWidth="2px" borderBottomColor="AU.500">
+            Menu
+          </DrawerHeader>
+          <DrawerBody>
+            <UnorderedList listStyleType="none" pl={0}>
+              <ListItem mb={1}>
+                <SidebarLink to="/">Home</SidebarLink>
+              </ListItem>
+              <ListItem mb={1}>
+                <SidebarLink to="/over">Over</SidebarLink>
+              </ListItem>
+              <Box>
+                <SidebarLink to="/lesgevers">Lesgevers</SidebarLink>
+                <UnorderedList pl={4} listStyleType="none">
+                  {lesgevers.map((lesgever) => (
+                    <ListItem key={lesgever.link} mb={1}>
+                      <SidebarLink to={`/lesgevers/${lesgever.link}`}>
+                        {lesgever.text}
+                      </SidebarLink>
+                    </ListItem>
+                  ))}
+                </UnorderedList>
+              </Box>
+              <Box>
+                <SidebarLink to="/groepen">Groepen</SidebarLink>
+                <UnorderedList pl={4} listStyleType="none">
+                  {groepen.map((groep) => (
+                    <ListItem key={groep.groep_id} mb={1}>
+                      <SidebarLink to={`/groepen/${groep.groep_id}`}>
+                        {groep.groep_naam}
+                      </SidebarLink>
+                    </ListItem>
+                  ))}
+                </UnorderedList>
+              </Box>
+              <ListItem mb={1}>
+                <SidebarLink to="/lesvoorbereidingen">
                   Lesvoorbereidingen
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </div>
+                </SidebarLink>
+              </ListItem>
+            </UnorderedList>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+    </>
   );
 }

@@ -1,12 +1,20 @@
 import { Link } from "react-router-dom";
-import { Box, Heading, Tabs, TabList, Center, Divider } from "@chakra-ui/react";
+import {
+  Box,
+  Heading,
+  Tabs,
+  TabList,
+  Center,
+  Divider,
+  Flex,
+} from "@chakra-ui/react";
 import Broodkruimels from "../../components/shared/Broodkruimels";
 
 export default function LesgeverPage() {
   return (
-    <Box>
+    <Flex flex="1" flexDirection="column">
       <Broodkruimels />
-      <Center h="100vh">
+      <Center>
         <Box p="4" textAlign="center">
           <Heading as="h1" fontSize="2xl" mb="4">
             Lesgevers Aqua United
@@ -27,6 +35,6 @@ export default function LesgeverPage() {
           </Tabs>
         </Box>
       </Center>
-    </Box>
+    </Flex>
   );
 }

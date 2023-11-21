@@ -11,7 +11,7 @@ import {
 
 export default function Home() {
   return (
-    <Center h="100vh">
+    <Center flex="1">
       <Box p="4" textAlign="center">
         <Heading as="h1" fontSize="2xl" mb="4">
           Welkom op het lesgeverplatform van Aqua United
