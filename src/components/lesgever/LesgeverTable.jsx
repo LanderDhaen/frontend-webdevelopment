@@ -1,15 +1,13 @@
-// Main component file
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, RadioGroup, Stack, Radio, useToast } from "@chakra-ui/react";
 import { Table, Thead, Tbody, Tr, Th } from "@chakra-ui/react";
 import LesgeverTableRow from "./LesgeverTableRow";
 
 export default function LesgeverTable({ lesgevers }) {
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
+  const [gesorteerdeLesgevers, setGesorteerdeLesgevers] = useState(lesgevers);
   const [sorteerOptie, setSorteerOptie] = useState("lesgever_naam");
   const toast = useToast();
-
-  console.log(sorteerOptie);
 
   const handleGekozenLesgever = (lesgever) => {
     setGekozenLesgever(lesgever);
@@ -26,51 +24,54 @@ export default function LesgeverTable({ lesgevers }) {
 
   const sorteerOpties = [
     { label: "Naam", value: "lesgever_naam" },
-    { label: "Groep", value: "groep.id" },
+    { label: "Groep", value: "groep.groep_id" },
     { label: "Type Lesgever", value: "type" },
     { label: "Diploma", value: "diploma" },
   ];
 
-  const gesorteerdeLesgevers = [...lesgevers].sort((a, b) => {
-    if (sorteerOptie === "type") {
-      const types = {
-        Lesvrij: 1,
-        Redder: 2,
-        Verantwoordelijke: 3,
-        "Vaste lesgever": 4,
-        "Reserve lesgever": 5,
-      };
+  const types = {
+    Lesvrij: 1,
+    Redder: 2,
+    Verantwoordelijke: 3,
+    "Vaste Lesgever": 4,
+    "Reserve lesgever": 5,
+  };
 
-      return (
-        types[a[sorteerOptie]] - types[b[sorteerOptie]] ||
-        a.lesgever_id - b.lesgever_id
-      );
-    } else if (sorteerOptie === "diploma") {
-      const diploma = {
-        Redder: 1,
-        "Leerkracht LO": 2,
-        Initiator: 3,
-        Animator: 4,
-        Geen: 5,
-      };
+  const diplomas = {
+    Redder: 1,
+    "Leerkracht LO": 2,
+    Initiator: 3,
+    Animator: 4,
+    Geen: 5,
+  };
 
-      return (
-        diploma[a[sorteerOptie]] - diploma[b[sorteerOptie]] ||
-        a.lesgever_id - b.lesgever_id
-      );
-    } else if (sorteerOptie === "lesgever_naam") {
-      return (
-        a[sorteerOptie].localeCompare(b[sorteerOptie]) ||
-        a.lesgever_id - b.lesgever_id
-      );
-    } else if (sorteerOptie === "groep") {
-      return (
-        a.groep.groep_id - b.groep.groep_id || a.lesgever_id - b.lesgever_id
-      );
-    } else {
-      return a[sorteerOptie] - b[sorteerOptie] || a.lesgever_id - b.lesgever_id;
-    }
-  });
+  useEffect(() => {
+    const gesorteerd = [...lesgevers].sort((a, b) => {
+      switch (sorteerOptie) {
+        case "type":
+          const gesorteerd = types[a.type] - types[b.type];
+          return gesorteerd === 0
+            ? a.lesgever_naam.localeCompare(b.lesgever_naam)
+            : gesorteerd;
+
+        case "diploma":
+          const gesorteerdDiploma = diplomas[a.diploma] - diplomas[b.diploma];
+          return gesorteerdDiploma === 0
+            ? a.lesgever_naam.localeCompare(b.lesgever_naam)
+            : gesorteerdDiploma;
+
+        case "groep.groep_id":
+          const gesorteerdGroep = a.groep.groep_id - b.groep.groep_id;
+          return gesorteerdGroep === 0
+            ? a.lesgever_naam.localeCompare(b.lesgever_naam)
+            : gesorteerdGroep;
+
+        default:
+          return a.lesgever_naam.localeCompare(b.lesgever_naam);
+      }
+    });
+    setGesorteerdeLesgevers(gesorteerd);
+  }, [lesgevers, sorteerOptie]);
 
   const toonToast = (message) => {
     toast({
