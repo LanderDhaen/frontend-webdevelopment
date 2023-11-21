@@ -22,7 +22,7 @@ import { Link } from "react-router-dom";
 
 import { useEffect, useState } from "react";
 import { useKeyPress } from "react-recipes";
-
+import GroepAvatar from "../shared/GroepAvatar";
 import Filter from "../shared/Filter";
 import logo from "../../assets/images/Logo.png";
 
@@ -32,6 +32,7 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
   const [zoekTerm, setZoekTerm] = useState("");
   const [gekozenLessen, setGekozenLessen] = useState([]);
   const [gekozenGroepen, setGekozenGroepen] = useState([]);
+  const [gekozenTypes, setGekozenTypes] = useState([]);
 
   const enterKeyPressed = useKeyPress("Enter");
 
@@ -48,14 +49,20 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
 
   useEffect(() => {
     setGefilterdeLesvoorbereidingen(
-      handleCheckbox(lesvoorbereidingen, gekozenLessen, gekozenGroepen)
+      handleCheckbox(
+        lesvoorbereidingen,
+        gekozenLessen,
+        gekozenGroepen,
+        gekozenTypes
+      )
     );
-  }, [gekozenLessen, gekozenGroepen, lesvoorbereidingen]);
+  }, [gekozenLessen, gekozenGroepen, gekozenTypes, lesvoorbereidingen]);
 
   const handleCheckbox = (
     lesvoorbereidingen,
     gekozenLessen,
-    gekozenGroepen
+    gekozenGroepen,
+    gekozenTypes
   ) => {
     return lesvoorbereidingen.filter((lesvoorbereiding) => {
       let les =
@@ -66,19 +73,34 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
         gekozenGroepen.length === 0
           ? true
           : gekozenGroepen.includes(lesvoorbereiding.groep.groep_naam);
+      let type =
+        gekozenTypes.length === 0
+          ? true
+          : gekozenTypes.includes(lesvoorbereiding.lesvoorbereiding_type);
 
-      return les && groep;
+      return les && groep && type;
     });
   };
 
   useEffect(() => {
     if (enterKeyPressed) {
       setGefilterdeLesvoorbereidingen(
-        handleCheckbox(lesvoorbereidingen, gekozenLessen, gekozenGroepen)
+        handleCheckbox(
+          lesvoorbereidingen,
+          gekozenLessen,
+          gekozenGroepen,
+          gekozenTypes
+        )
       );
       setZoekTerm("");
     }
-  }, [enterKeyPressed, gekozenLessen, gekozenGroepen, lesvoorbereidingen]);
+  }, [
+    enterKeyPressed,
+    gekozenLessen,
+    gekozenGroepen,
+    gekozenTypes,
+    lesvoorbereidingen,
+  ]);
 
   const lessen = [
     "Les 1",
@@ -108,6 +130,14 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
     "Dolfijnen",
   ];
 
+  const types = [
+    "Gewone Les",
+    "Tussentijds Brevet",
+    "Afstandszwemmen",
+    "Eindbrevet",
+    "Speelles",
+  ];
+
   return (
     <Box width="100%">
       <Flex>
@@ -123,6 +153,12 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
             onChange={(checkboxes) => setGekozenGroepen(checkboxes)}
             value={gekozenGroepen}
             opties={groepen}
+          />
+          <Filter
+            placeholder="Selecteer een type"
+            onChange={(checkboxes) => setGekozenTypes(checkboxes)}
+            value={gekozenTypes}
+            opties={types}
           />
         </VStack>
 
@@ -160,7 +196,12 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
                     />
                   </Heading>
                 </CardHeader>
-                <CardBody>{lesvoorbereiding.lesvoorbereiding_naam}</CardBody>
+                <CardBody>
+                  <Box display="flex" alignItems="center">
+                    <GroepAvatar id={lesvoorbereiding.groep.groep_id} />
+                    {lesvoorbereiding.lesvoorbereiding_naam}
+                  </Box>
+                </CardBody>
                 <CardFooter>
                   <Button colorScheme="AU">
                     <Link
