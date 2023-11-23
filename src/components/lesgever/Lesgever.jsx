@@ -13,24 +13,14 @@ import {
 } from "@chakra-ui/react";
 
 import logo from "../../assets/images/Logo.png";
-import Broodkruimels from "../shared/Broodkruimels";
 
 const Lesgever = memo(({ lesgever, onDelete }) => {
   const handleDelete = useCallback(() => {
     onDelete(lesgever.lesgever_id);
   }, [lesgever.lesgever_id, onDelete]);
 
-  const broodkruimels = [
-    { link: "lesgevers", label: "Lesgevers" },
-    {
-      link: `lesgevers/${lesgever.lesgever_id}`,
-      label: lesgever.lesgever_naam,
-    },
-  ];
-
   return (
     <Box>
-      <Broodkruimels broodkruimels={broodkruimels} />
       <Center>
         <Flex
           width="700px"

@@ -15,6 +15,8 @@ import LesvoorbereidingenPage from "./pages/lesvoorbereidingen/LesvoorbereidingP
 import LesvoorbereidingDetail from "./pages/lesvoorbereidingen/LesvoorbereidingDetail";
 import LesgeverZoek from "./pages/lesgevers/LesgeverZoek";
 import LesgeverLijst from "./pages/lesgevers/LesgeverLijst";
+import GroepLesgeverLijst from "./pages/groepen/GroepLesgeversLijst";
+import GroepLesvoorbereidingen from "./pages/groepen/GroepLesvoorbereidingen";
 
 const router = createBrowserRouter([
   {
@@ -42,7 +44,20 @@ const router = createBrowserRouter([
         path: "groepen",
         children: [
           { index: true, element: <GroepenPage /> },
-          { path: ":id", element: <GroepDetail /> },
+          {
+            path: ":id",
+            children: [
+              { index: true, element: <GroepDetail /> },
+              {
+                path: "lesgevers",
+                element: <GroepLesgeverLijst />,
+              },
+              {
+                path: "lesvoorbereidingen",
+                element: <GroepLesvoorbereidingen />,
+              },
+            ],
+          },
         ],
       },
       {

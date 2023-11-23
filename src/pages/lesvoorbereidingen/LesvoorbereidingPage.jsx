@@ -17,9 +17,9 @@ export default function LesvoorbereidingPage() {
 
   return (
     <div>
-      <Broodkruimels broodkruimels={broodkruimels} />
-      <br />
       <AsyncData isLoading={isLoading} isError={error}>
+        <Broodkruimels broodkruimels={broodkruimels} />
+        <br />
         <LesvoorbereidingFilter lesvoorbereidingen={lesvoorbereidingen} />
       </AsyncData>
     </div>

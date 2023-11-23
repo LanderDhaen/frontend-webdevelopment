@@ -8,7 +8,6 @@ import {
   CardBody,
   CardFooter,
   Button,
-  Text,
   Input,
   InputGroup,
   InputLeftElement,

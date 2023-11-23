@@ -19,10 +19,10 @@ export default function LesgeverZoek() {
 
   return (
     <div>
-      <Broodkruimels broodkruimels={broodkruimels} />
-      <LesgeverTabs index={2} />
-      <br />
       <AsyncData loading={isLoading} error={error}>
+        <Broodkruimels broodkruimels={broodkruimels} />
+        <LesgeverTabs index={2} />
+        <br />
         <LesgeverFilter lesgevers={lesgevers} />
       </AsyncData>
     </div>

@@ -19,10 +19,10 @@ export default function LesgeverLijst() {
 
   return (
     <div>
-      <Broodkruimels broodkruimels={broodkruimels} />
-      <LesgeverTabs index={0} />
-      <br />
       <AsyncData loading={isLoading} error={error}>
+        <Broodkruimels broodkruimels={broodkruimels} />
+        <LesgeverTabs index={0} />
+        <br />
         <LesgeverTable lesgevers={lesgevers} />
       </AsyncData>
     </div>

@@ -11,7 +11,7 @@ import {
 
 export default function Home() {
   return (
-    <Center flex="1">
+    <Center flex="1" style={{ marginTop: "-30px" }}>
       <Box p="4" textAlign="center">
         <Heading as="h1" fontSize="2xl" mb="4">
           Welkom op het lesgeverplatform van Aqua United

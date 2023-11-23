@@ -16,7 +16,7 @@ export default function LesgeverPage() {
   return (
     <Flex flex="1" flexDirection="column">
       <Broodkruimels broodkruimels={broodkruimels} />
-      <Center>
+      <Center flex="1">
         <Box p="4" textAlign="center">
           <Heading as="h1" fontSize="2xl" mb="4">
             Lesgevers Aqua United

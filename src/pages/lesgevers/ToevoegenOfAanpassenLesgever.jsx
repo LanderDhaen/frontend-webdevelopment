@@ -28,13 +28,13 @@ export default function ToevoegenOfAanpassenLesgever() {
 
   return (
     <div>
-      <Broodkruimels broodkruimels={broodkruimels} />
-      <LesgeverTabs index={1} />
       <AsyncData
         loading={lesgeverLoading || groepenLoading}
         error={lesgeverError || groepenError}
         data={lesgever}
       >
+        <Broodkruimels broodkruimels={broodkruimels} />
+        <LesgeverTabs index={1} />
         <LesgeverForm lesgever={lesgever} groepen={groepen} />
       </AsyncData>
     </div>

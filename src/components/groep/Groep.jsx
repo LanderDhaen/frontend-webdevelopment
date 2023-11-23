@@ -1,7 +1,7 @@
 import LesgeverTable from "../lesgever/LesgeverTable";
 import Broodkruimels from "../shared/Broodkruimels";
 
-export default function Groep({ groep, lesgevers }) {
+export default function Groep({ groep, lesgevers, lesvoorbereidingen }) {
   const broodkruimels = [
     { link: "groepen", label: "Groepen" },
     { link: `groepen/${groep.groep_id}`, label: groep.groep_naam },

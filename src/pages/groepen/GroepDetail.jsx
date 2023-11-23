@@ -1,8 +1,9 @@
 import { useParams } from "react-router-dom";
 import useSWR from "swr";
-import { getByID, getByGroepId } from "../../api";
+import { getByID } from "../../api";
 import AsyncData from "../../components/AsyncData";
-import Groep from "../../components/groep/Groep";
+import GroepTabs from "../../components/groep/GroepTabs";
+import Broodkruimels from "../../components/shared/Broodkruimels";
 
 export default function GroepDetail() {
   const { id } = useParams();
@@ -13,19 +14,23 @@ export default function GroepDetail() {
     errorGroep,
   } = useSWR(id ? ["groepen", id] : null, getByID);
 
-  const {
-    data: lesgevers = [],
-    isLoadingLesgevers,
-    errorLesgevers,
-  } = useSWR(id ? ["groepen", id, "lesgevers"] : null, getByGroepId);
+  const broodkruimels = groep
+    ? [
+        { link: "groepen", label: "Groepen" },
+        {
+          link: `groepen/${groep.groep_id}`,
+          label: `${groep.groep_naam}`,
+        },
+      ]
+    : [];
 
   return (
     <div>
-      <AsyncData
-        loading={isLoadingGroep || isLoadingLesgevers}
-        error={errorGroep || errorLesgevers}
-      >
-        {groep && lesgevers && <Groep groep={groep} lesgevers={lesgevers} />}
+      <AsyncData loading={isLoadingGroep} error={errorGroep}>
+        {groep && <Broodkruimels broodkruimels={broodkruimels} />}
+        {groep && (
+          <GroepTabs index={0} id={groep.groep_id} naam={groep.groep_naam} />
+        )}
       </AsyncData>
     </div>
   );
