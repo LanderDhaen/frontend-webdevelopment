@@ -11,9 +11,11 @@ import {
 import Broodkruimels from "../../components/shared/Broodkruimels";
 
 export default function LesgeverPage() {
+  const broodkruimels = [{ link: "lesgevers", label: "Lesgevers" }];
+
   return (
     <Flex flex="1" flexDirection="column">
-      <Broodkruimels />
+      <Broodkruimels broodkruimels={broodkruimels} />
       <Center>
         <Box p="4" textAlign="center">
           <Heading as="h1" fontSize="2xl" mb="4">

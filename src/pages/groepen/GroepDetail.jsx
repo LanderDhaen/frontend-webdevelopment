@@ -3,7 +3,6 @@ import useSWR from "swr";
 import { getByID, getByGroepId } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import Groep from "../../components/groep/Groep";
-import Broodkruimels from "../../components/shared/Broodkruimels";
 
 export default function GroepDetail() {
   const { id } = useParams();
@@ -22,7 +21,6 @@ export default function GroepDetail() {
 
   return (
     <div>
-      <Broodkruimels />
       <AsyncData
         loading={isLoadingGroep || isLoadingLesgevers}
         error={errorGroep || errorLesgevers}

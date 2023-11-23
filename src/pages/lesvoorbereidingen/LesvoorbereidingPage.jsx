@@ -11,9 +11,13 @@ export default function LesvoorbereidingPage() {
     error,
   } = useSWR("lesvoorbereidingen", getAll);
 
+  const broodkruimels = [
+    { link: "lesvoorbereidingen", label: "Lesvoorbereidingen" },
+  ];
+
   return (
     <div>
-      <Broodkruimels />
+      <Broodkruimels broodkruimels={broodkruimels} />
       <br />
       <AsyncData isLoading={isLoading} isError={error}>
         <LesvoorbereidingFilter lesvoorbereidingen={lesvoorbereidingen} />

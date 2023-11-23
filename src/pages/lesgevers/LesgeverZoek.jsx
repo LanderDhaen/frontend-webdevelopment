@@ -12,9 +12,14 @@ export default function LesgeverZoek() {
     error,
   } = useSWR("lesgevers", getAll);
 
+  const broodkruimels = [
+    { link: "lesgevers", label: "Lesgevers" },
+    { link: "lesgevers/zoeken", label: "Zoek een lesgever" },
+  ];
+
   return (
     <div>
-      <Broodkruimels />
+      <Broodkruimels broodkruimels={broodkruimels} />
       <LesgeverTabs index={2} />
       <br />
       <AsyncData loading={isLoading} error={error}>

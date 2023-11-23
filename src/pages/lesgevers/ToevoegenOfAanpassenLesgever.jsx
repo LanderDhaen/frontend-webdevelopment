@@ -21,9 +21,14 @@ export default function ToevoegenOfAanpassenLesgever() {
     isLoading: groepenLoading,
   } = useSWR("groepen", getAll);
 
+  const broodkruimels = [
+    { link: "lesgevers", label: "Lesgevers" },
+    { link: "lesgevers/toevoegen", label: "Lesgever toevoegen" },
+  ];
+
   return (
     <div>
-      <Broodkruimels />
+      <Broodkruimels broodkruimels={broodkruimels} />
       <LesgeverTabs index={1} />
       <AsyncData
         loading={lesgeverLoading || groepenLoading}

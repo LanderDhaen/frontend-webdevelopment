@@ -13,9 +13,11 @@ export default function GroepPage() {
     groepenError,
   } = useSWR("groepen", getAll);
 
+  const broodkruimels = [{ link: "groepen", label: "Groepen" }];
+
   return (
     <Box>
-      <Broodkruimels />
+      <Broodkruimels broodkruimels={broodkruimels} />
       <Center>
         <Box p="4" textAlign="center">
           <Heading as="h1" fontSize="2xl" mb="4">

@@ -53,6 +53,7 @@ export default function LesgeverFilter({ lesgevers }) {
   }, [enterKeyPressed]);
 
   const types = [
+    "Lesvrij",
     "Verantwoordelijke",
     "Vaste Lesgever",
     "Reserve",
