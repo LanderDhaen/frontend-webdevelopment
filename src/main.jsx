@@ -17,6 +17,8 @@ import LesgeverZoek from "./pages/lesgevers/LesgeverZoek";
 import LesgeverLijst from "./pages/lesgevers/LesgeverLijst";
 import GroepLesgeverLijst from "./pages/groepen/GroepLesgeversLijst";
 import GroepLesvoorbereidingen from "./pages/groepen/GroepLesvoorbereidingen";
+import Login from "./pages/Login";
+import { AuthProvider } from "./contexts/Auth.context";
 
 const router = createBrowserRouter([
   {
@@ -25,6 +27,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "/", element: <Home /> },
+      { path: "/login", element: <Login /> },
       { path: "over", element: <Over /> },
       {
         path: "lesgevers",
@@ -77,6 +80,8 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </React.StrictMode>
 );

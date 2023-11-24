@@ -16,13 +16,18 @@ import {
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
 import logo from "../../assets/images/Logo.png";
 import Sidebar from "./Sidebar";
+import { useAuth } from "../../contexts/Auth.context";
 
 export default function Header() {
   const [toonDropdown, setToonDropdown] = useState(false);
 
+  const { isAuthed } = useAuth();
+
   const handleToonDropdown = () => {
     setToonDropdown(!toonDropdown);
   };
+
+  if (!isAuthed) return null;
 
   return (
     <Box className="banner" p="2" boxShadow="md" mb={2}>
