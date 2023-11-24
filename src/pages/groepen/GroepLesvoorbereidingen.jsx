@@ -21,13 +21,16 @@ export default function GroepLesvoorbereidingen() {
     errorLesvoorbereidingen,
   } = useSWR(id ? ["groepen", id, "lesvoorbereidingen"] : null, getByGroepId);
 
-  const broodkruimels = [
-    { link: "groepen", label: "Groepen" },
-    {
-      link: `groepen/${groep.groep_id}/lesvoorbereidingen`,
-      label: `Lesvoorbereidingen ${groep.groep_naam}`,
-    },
-  ];
+  const broodkruimels =
+    groep && groep.groep_id
+      ? [
+          { link: "groepen", label: "Groepen" },
+          {
+            link: `groepen/${groep.groep_id}/lesvoorbereidingen`,
+            label: `Lesvoorbereidingen ${groep.groep_naam}`,
+          },
+        ]
+      : [];
 
   return (
     <div>

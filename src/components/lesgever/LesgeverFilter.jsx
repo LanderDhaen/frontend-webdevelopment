@@ -103,18 +103,21 @@ export default function LesgeverFilter({ lesgevers }) {
             onChange={(checkboxes) => setGekozenTypes(checkboxes)}
             value={gekozenTypes}
             opties={types}
+            color="AU.500"
           />
           <Filter
             placeholder="Selecteer een diploma"
             onChange={(checkboxes) => setGekozenDiplomas(checkboxes)}
             value={gekozenDiplomas}
             opties={diplomas}
+            color="AU.500"
           />
           <Filter
             placeholder="Selecteer een groep"
             onChange={(checkboxes) => setGekozenGroepen(checkboxes)}
             value={gekozenGroepen}
             opties={groepen}
+            color="AU.500"
           />
         </VStack>
 

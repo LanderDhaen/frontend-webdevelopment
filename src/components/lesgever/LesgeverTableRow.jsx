@@ -12,6 +12,7 @@ import {
   Box,
 } from "@chakra-ui/react";
 
+import dierenMap from "../shared/DierenMap";
 import Aanwezigheidsbadge from "../shared/Aanwezigheidsbadge";
 import GroepAvatar from "../shared/GroepAvatar";
 
@@ -21,6 +22,8 @@ export default function LesgeverTableRow({
   handleGekozenLesgever,
 }) {
   const { isOpen, onOpen, onClose } = useDisclosure();
+
+  const dier = dierenMap[lesgever.groep.groep_id] || dierenMap[8];
 
   return (
     <Tr
@@ -39,6 +42,7 @@ export default function LesgeverTableRow({
               {lesgever.lesgever_naam}
               <Aanwezigheidsbadge
                 aanwezigheidspercentage={lesgever.aanwezigheidspercentage}
+                color={dier.badgecolor}
               />
             </Box>
           </Link>
@@ -49,8 +53,8 @@ export default function LesgeverTableRow({
           <PopoverTrigger>
             <span>{lesgever.groep.groep_naam}</span>
           </PopoverTrigger>
-          <PopoverContent color="white" bg="AU.500" alignItems="center">
-            <PopoverArrow bg="AU.500" />
+          <PopoverContent color="white" bg={dier.color} alignItems="center">
+            <PopoverArrow bg={dier.color} />
             <PopoverBody align="center">
               {lesgever.groep.beschrijving}
             </PopoverBody>

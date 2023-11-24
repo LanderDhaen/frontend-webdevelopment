@@ -5,6 +5,7 @@ import Broodkruimels from "../../components/shared/Broodkruimels";
 import LesgeverTable from "../../components/lesgever/LesgeverTable";
 import GroepTabs from "../../components/groep/GroepTabs";
 import { useParams } from "react-router-dom";
+import dierenMap from "../../components/shared/DierenMap";
 
 export default function GroepLesgeverLijst() {
   const { id } = useParams();
@@ -29,6 +30,8 @@ export default function GroepLesgeverLijst() {
     },
   ];
 
+  const dier = dierenMap[id] || dierenMap[8];
+
   return (
     <div>
       <AsyncData
@@ -38,7 +41,7 @@ export default function GroepLesgeverLijst() {
         <Broodkruimels broodkruimels={broodkruimels} />
         <GroepTabs index={1} id={groep.groep_id} naam={groep.groep_naam} />
         <br />
-        <LesgeverTable lesgevers={lesgevers} />
+        <LesgeverTable lesgevers={lesgevers} color={dier.badgecolor} />
       </AsyncData>
     </div>
   );

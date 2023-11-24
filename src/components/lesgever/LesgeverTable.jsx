@@ -3,7 +3,7 @@ import { Box, RadioGroup, Stack, Radio, useToast } from "@chakra-ui/react";
 import { Table, Thead, Tbody, Tr, Th } from "@chakra-ui/react";
 import LesgeverTableRow from "./LesgeverTableRow";
 
-export default function LesgeverTable({ lesgevers }) {
+export default function LesgeverTable({ lesgevers, color }) {
   const [gekozenLesgever, setGekozenLesgever] = useState(null);
   const [gesorteerdeLesgevers, setGesorteerdeLesgevers] = useState(lesgevers);
   const [sorteerOptie, setSorteerOptie] = useState("lesgever_naam");
@@ -95,7 +95,7 @@ export default function LesgeverTable({ lesgevers }) {
               <Radio
                 key={optie.value}
                 value={optie.value}
-                colorScheme="AU"
+                colorScheme={color}
                 isChecked={sorteerOptie === optie.value}
               >
                 {optie.label}

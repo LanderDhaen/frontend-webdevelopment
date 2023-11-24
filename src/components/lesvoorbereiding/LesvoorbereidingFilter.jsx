@@ -67,7 +67,7 @@ export default function LesvoorbereidingFilter({ lesvoorbereidingen }) {
       let les =
         gekozenLessen.length === 0
           ? true
-          : gekozenLessen.includes(`Les ${lesvoorbereiding.les_id}`);
+          : gekozenLessen.includes(`Les ${lesvoorbereiding.les.les_id}`);
       let groep =
         gekozenGroepen.length === 0
           ? true

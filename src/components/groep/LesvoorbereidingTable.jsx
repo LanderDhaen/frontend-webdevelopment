@@ -16,7 +16,7 @@ import {
 } from "@chakra-ui/react";
 
 import { SearchIcon } from "@chakra-ui/icons";
-
+import dierenMap from "../shared/DierenMap";
 import { Link } from "react-router-dom";
 
 import { useEffect, useState } from "react";
@@ -24,8 +24,11 @@ import { useKeyPress } from "react-recipes";
 import GroepAvatar from "../shared/GroepAvatar";
 import Filter from "../shared/Filter";
 import logo from "../../assets/images/Logo.png";
+import { useParams } from "react-router-dom";
 
 export default function LesvoorbereidingTable({ lesvoorbereidingen }) {
+  const { id } = useParams();
+
   const [gefilterdeLesvoorbereidingen, setGefilterdeLesvoorbereidingen] =
     useState(lesvoorbereidingen);
   const [zoekTerm, setZoekTerm] = useState("");
@@ -33,6 +36,7 @@ export default function LesvoorbereidingTable({ lesvoorbereidingen }) {
   const [gekozenTypes, setGekozenTypes] = useState([]);
 
   const enterKeyPressed = useKeyPress("Enter");
+  const dier = dierenMap[id] || dierenMap[8];
 
   const handleZoekTerm = (value) => {
     setZoekTerm(value);
@@ -110,18 +114,20 @@ export default function LesvoorbereidingTable({ lesvoorbereidingen }) {
             onChange={(checkboxes) => setGekozenLessen(checkboxes)}
             value={gekozenLessen}
             opties={lessen}
+            color={dier.color}
           />
           <Filter
             placeholder="Selecteer een type"
             onChange={(checkboxes) => setGekozenTypes(checkboxes)}
             value={gekozenTypes}
             opties={types}
+            color={dier.color}
           />
         </VStack>
         <Box width="100%">
           <InputGroup mb={4}>
             <InputLeftElement pointerEvents="none">
-              <SearchIcon color="AU.500" />
+              <SearchIcon color={dier.color} />
             </InputLeftElement>
             <Input
               type="text"
@@ -159,14 +165,13 @@ export default function LesvoorbereidingTable({ lesvoorbereidingen }) {
                   </Box>
                 </CardBody>
                 <CardFooter>
-                  <Button colorScheme="AU">
-                    <Link
-                      to={{
-                        pathname: `/lesvoorbereidingen/${lesvoorbereiding.lesvoorbereiding_id}`,
-                      }}
-                    >
-                      Geef de details weer!
-                    </Link>
+                  <Button
+                    variant="outline"
+                    as={Link}
+                    to={`/lesvoorbereidingen/${lesvoorbereiding.lesvoorbereiding_id}`}
+                    _hover={{ bg: dier.color, color: "white" }}
+                  >
+                    Geef de details weer!
                   </Button>
                 </CardFooter>
               </Card>

@@ -27,7 +27,7 @@ export default function Header() {
     setToonDropdown(!toonDropdown);
   };
 
-  if (!isAuthed) return null;
+  //  if (!isAuthed) return null;
 
   return (
     <Box className="banner" p="2" boxShadow="md" mb={2}>

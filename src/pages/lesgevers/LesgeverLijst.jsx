@@ -23,7 +23,7 @@ export default function LesgeverLijst() {
         <Broodkruimels broodkruimels={broodkruimels} />
         <LesgeverTabs index={0} />
         <br />
-        <LesgeverTable lesgevers={lesgevers} />
+        <LesgeverTable lesgevers={lesgevers} color="AU" />
       </AsyncData>
     </div>
   );

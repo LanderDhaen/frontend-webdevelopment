@@ -1,21 +1,15 @@
 import { StarIcon } from "@chakra-ui/icons";
 import { Tag, TagLabel, TagRightIcon } from "@chakra-ui/react";
 
-export default function Aanwezigheidsbadge({ aanwezigheidspercentage }) {
-  let badgeColor = "";
-  let badgeText = "";
-  let badgeIcon = "";
-
+export default function Aanwezigheidsbadge({ aanwezigheidspercentage, color }) {
   if (aanwezigheidspercentage > 90) {
-    badgeColor = "AU";
-    badgeText = "Veel aanwezig";
-    badgeIcon = <StarIcon />;
+    return (
+      <Tag colorScheme={color} variant="solid" ml={2}>
+        <TagLabel>Veel aanwezig</TagLabel>
+        <TagRightIcon>
+          <StarIcon />;
+        </TagRightIcon>
+      </Tag>
+    );
   }
-
-  return (
-    <Tag colorScheme={badgeColor} variant="solid" ml={2}>
-      <TagLabel>{badgeText}</TagLabel>
-      <TagRightIcon>{badgeIcon}</TagRightIcon>
-    </Tag>
-  );
 }

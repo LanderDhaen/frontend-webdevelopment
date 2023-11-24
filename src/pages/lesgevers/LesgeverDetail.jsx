@@ -4,6 +4,7 @@ import { getByID } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import Lesgever from "../../components/lesgever/Lesgever";
 import Broodkruimels from "../../components/shared/Broodkruimels";
+import { Flex, Center } from "@chakra-ui/react";
 
 export default function LesgeverDetail() {
   const { id } = useParams();
@@ -25,11 +26,11 @@ export default function LesgeverDetail() {
     : [];
 
   return (
-    <div>
+    <Flex flex="1" flexDirection="column">
       <AsyncData loading={isLoading} error={error}>
         {lesgever && <Broodkruimels broodkruimels={broodkruimels} />}
-        {lesgever && <Lesgever lesgever={lesgever} />}
+        <Center flex="1">{lesgever && <Lesgever lesgever={lesgever} />}</Center>
       </AsyncData>
-    </div>
+    </Flex>
   );
 }

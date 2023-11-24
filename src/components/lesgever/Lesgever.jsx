@@ -1,88 +1,83 @@
-import { memo, useCallback } from "react";
-import { FaRegTrashAlt } from "react-icons/fa";
+import dierenMap from "../shared/DierenMap";
 import {
-  Box,
-  Center,
+  Card,
   Image,
+  Stack,
+  CardBody,
   Heading,
   Text,
   Badge,
   Button,
-  Stack,
-  Flex,
+  Center,
+  Divider,
 } from "@chakra-ui/react";
 
-import logo from "../../assets/images/Logo.png";
+import { FaRegTrashAlt } from "react-icons/fa";
+import { useCallback, memo } from "react";
 
-const Lesgever = memo(({ lesgever, onDelete }) => {
+export default memo(function Lesgever({ lesgever, onDelete }) {
+  const dier = dierenMap[parseInt(lesgever.groep.groep_id)] || dierenMap[8];
+
   const handleDelete = useCallback(() => {
     onDelete(lesgever.lesgever_id);
   }, [lesgever.lesgever_id, onDelete]);
 
   return (
-    <Box>
-      <Center>
-        <Flex
-          width="700px"
-          borderWidth="1px"
-          borderRadius="lg"
-          overflow="hidden"
-          boxShadow="md"
-          p="4"
-          textAlign="center"
-          direction={{ base: "column", sm: "row" }}
-        >
-          <Image
-            src={logo}
-            alt={logo}
-            borderRadius="lg"
-            mr={{ base: 0, sm: 4 }}
-            mb={{ base: 4, sm: 0 }}
-            maxW={{ base: "100%", sm: "300px" }}
-            maxH={{ base: "300px", sm: "auto" }}
-            objectFit="contain"
-          />
+    <Center>
+      <Card
+        direction={{ base: "column", sm: "row" }}
+        overflow="hidden"
+        variant="elevated"
+        boxShadow="md"
+      >
+        <Image
+          objectFit="cover"
+          maxWidth={{ base: "100%", sm: "370px" }}
+          src={dier.src}
+          alt={dier.src}
+        />
 
-          <Stack align="start">
-            <Heading as="h2" size="lg" mb="2">
-              {lesgever.lesgever_naam}
-            </Heading>
-            <Text mb="2">
+        <Stack>
+          <CardBody align="start">
+            <Heading size="md2">{lesgever.lesgever_naam}</Heading>
+            <Divider borderColor={dier.color} borderBottomWidth={2} />
+            <Text mb={2}>
               <b>Geboortedatum:</b> {lesgever.geboortedatum}
             </Text>
-            <Text mb="2">
+            <Text mb={2}>
               <b>Groep:</b>{" "}
-              <Badge colorScheme="AU">{lesgever.groep.groep_naam}</Badge>
+              <Badge variant="subtle" colorScheme={dier.badgecolor}>
+                {lesgever.groep.groep_naam}
+              </Badge>
             </Text>
-            <Text mb="2">
+            <Text mb={2}>
               <b>Type lesgever:</b> {lesgever.type}
             </Text>
-            <Text mb="2">
+            <Text mb={2}>
               <b>Aanwezigheidspercentage:</b> {lesgever.aanwezigheidspercentage}
               %
             </Text>
-            <Text mb="2">
+            <Text mb={2}>
               <b>Diploma:</b> {lesgever.diploma}
             </Text>
-            <Text mb="2">
+            <Text mb={2}>
               <b>Email:</b> {lesgever.email}
             </Text>
-            <Text mb="2">
+            <Text mb={2}>
               <b>GSM:</b> {lesgever.GSM}
             </Text>
+            <Divider borderColor={dier.color} borderBottomWidth={2} />
             <Button
-              colorScheme="red"
+              variant="outline"
+              _hover={{ bg: dier.color, color: "white" }}
               leftIcon={<FaRegTrashAlt />}
               onClick={handleDelete}
-              mt="4"
             >
               Verwijder deze lesgever
             </Button>
-          </Stack>
-        </Flex>
-      </Center>
-    </Box>
+          </CardBody>
+        </Stack>
+      </Card>
+    </Center>
   );
 });
-
-export default Lesgever;
