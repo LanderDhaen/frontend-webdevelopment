@@ -32,7 +32,7 @@ export default function Home() {
               <Link to="/lesvoorbereidingen">Lesvoorbereidingen</Link>
             </hometab>
             <hometab>
-              <Link to="/lesgevers">My account</Link>
+              <Link to="/lesgeverschemas">Lesgeverschemas</Link>
             </hometab>
           </TabList>
         </Tabs>

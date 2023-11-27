@@ -114,14 +114,14 @@ export default function LesvoorbereidingTable({ lesvoorbereidingen }) {
             onChange={(checkboxes) => setGekozenLessen(checkboxes)}
             value={gekozenLessen}
             opties={lessen}
-            color={dier.color}
+            color={dier.badgecolor}
           />
           <Filter
             placeholder="Selecteer een type"
             onChange={(checkboxes) => setGekozenTypes(checkboxes)}
             value={gekozenTypes}
             opties={types}
-            color={dier.color}
+            color={dier.badgecolor}
           />
         </VStack>
         <Box width="100%">

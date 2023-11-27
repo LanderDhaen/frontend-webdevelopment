@@ -18,6 +18,9 @@ import LesgeverLijst from "./pages/lesgevers/LesgeverLijst";
 import GroepLesgeverLijst from "./pages/groepen/GroepLesgeversLijst";
 import GroepLesvoorbereidingen from "./pages/groepen/GroepLesvoorbereidingen";
 import Login from "./pages/Login";
+import LesgeverschemaPage from "./pages/lesgeverschemas/LesgeverschemaPage";
+import LesgeverschemaDetail from "./pages/lesgeverschemas/LesgeverschemaDetail";
+import ToevoegenOfAanpassenSchema from "./pages/lesgeverschemas/ToevoegenOfAanpassenSchema";
 import { AuthProvider } from "./contexts/Auth.context";
 
 const router = createBrowserRouter([
@@ -70,6 +73,20 @@ const router = createBrowserRouter([
           {
             path: ":id",
             element: <LesvoorbereidingDetail />,
+          },
+        ],
+      },
+      {
+        path: "lesgeverschemas",
+        children: [
+          { index: true, element: <LesgeverschemaPage /> },
+          {
+            path: ":id",
+            element: <LesgeverschemaDetail />,
+          },
+          {
+            path: "aanmaken",
+            element: <ToevoegenOfAanpassenSchema />,
           },
         ],
       },
