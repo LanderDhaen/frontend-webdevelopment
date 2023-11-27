@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import AnimatedButton from "../components/shared/AnimatedButton";
 import {
   Box,
   Heading,
@@ -19,21 +19,15 @@ export default function Home() {
         <Divider mb="4" borderColor="AU.500" borderBottomWidth={2} />
         <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
           <TabList>
-            <hometab>
-              <Link to="/over">Over</Link>
-            </hometab>
-            <hometab>
-              <Link to="/lesgevers">Lesgevers</Link>
-            </hometab>
-            <hometab>
-              <Link to="/groepen">Groepen</Link>
-            </hometab>
-            <hometab>
-              <Link to="/lesvoorbereidingen">Lesvoorbereidingen</Link>
-            </hometab>
-            <hometab>
-              <Link to="/lesgeverschemas">Lesgeverschemas</Link>
-            </hometab>
+            <AnimatedButton to="/over">Over</AnimatedButton>
+            <AnimatedButton to="/lesgevers">Lesgevers</AnimatedButton>
+            <AnimatedButton to="/groepen">Groepen</AnimatedButton>
+            <AnimatedButton to="/lesvoorbereidingen">
+              Lesvoorbereidingen
+            </AnimatedButton>
+            <AnimatedButton to="/lesgeverschemas">
+              Lesgeverschemas
+            </AnimatedButton>
           </TabList>
         </Tabs>
       </Box>

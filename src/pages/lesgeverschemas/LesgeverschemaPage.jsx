@@ -12,7 +12,7 @@ import {
   TabList,
 } from "@chakra-ui/react";
 
-import { Link } from "react-router-dom";
+import AnimatedButton from "../../components/shared/AnimatedButton";
 
 export default function LesgeverschemaPage() {
   const {
@@ -36,17 +36,13 @@ export default function LesgeverschemaPage() {
             <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
               <TabList>
                 {lesgeverschemas.map((schema) => (
-                  <hometab key={schema.les_id}>
-                    <Link to={`/lesgeverschemas/${schema.les_id}`}>
-                      Les {schema.les_id}
-                    </Link>
-                  </hometab>
+                  <AnimatedButton to={`/lesgeverschemas/${schema.les_id}`}>
+                    Les {schema.les_id}
+                  </AnimatedButton>
                 ))}
-                <hometab>
-                  <Link to={`/lesgeverschemas/aanmaken`}>
-                    Maak een lesgeverschema
-                  </Link>
-                </hometab>
+                <AnimatedButton to={`/lesgeverschemas/aanmaken`}>
+                  Maak een lesgeverschema
+                </AnimatedButton>
               </TabList>
             </Tabs>
           </Box>

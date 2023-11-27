@@ -11,7 +11,7 @@ import {
   Tabs,
   TabList,
 } from "@chakra-ui/react";
-import { Link } from "react-router-dom";
+import AnimatedButton from "../../components/shared/AnimatedButton";
 
 export default function GroepPage() {
   const {
@@ -35,11 +35,12 @@ export default function GroepPage() {
             <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
               <TabList>
                 {groepen.map((groep) => (
-                  <hometab key={groep.groep_id}>
-                    <Link to={`/groepen/${groep.groep_id}`}>
-                      {groep.groep_naam}
-                    </Link>
-                  </hometab>
+                  <AnimatedButton
+                    key={groep.groep_id}
+                    to={`/groepen/${groep.groep_id}`}
+                  >
+                    {groep.groep_naam}
+                  </AnimatedButton>
                 ))}
               </TabList>
             </Tabs>

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import AnimatedButton from "../../components/shared/AnimatedButton";
 import {
   Box,
   Heading,
@@ -24,15 +24,15 @@ export default function LesgeverPage() {
           <Divider mb="4" borderColor="AU.500" borderBottomWidth={2} />
           <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
             <TabList>
-              <hometab>
-                <Link to="/lesgevers/lijst">Alle lesgevers</Link>
-              </hometab>
-              <hometab>
-                <Link to="/lesgevers/toevoegen">Voeg een lesgever toe</Link>
-              </hometab>
-              <hometab>
-                <Link to="/lesgevers/zoeken">Zoek een lesgever</Link>
-              </hometab>
+              <AnimatedButton to="/lesgevers/lijst">
+                Alle lesgevers
+              </AnimatedButton>
+              <AnimatedButton to="/lesgevers/toevoegen">
+                Voeg een lesgever toe
+              </AnimatedButton>
+              <AnimatedButton to="/lesgevers/zoeken">
+                Zoek een lesgever
+              </AnimatedButton>
             </TabList>
           </Tabs>
         </Box>
