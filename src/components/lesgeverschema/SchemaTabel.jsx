@@ -13,7 +13,7 @@ import {
 import { useEffect, useState } from "react";
 import LesgeverModal from "./LesgeverModal";
 
-export default function SchemaTabel({ lesgevers, groep, onLesgeversUpdated }) {
+export default function SchemaTabel({ lesgevers, groep, onLesgeversCreated }) {
   const [gesorteerdeLesgevers, setGesorteerdeLesgevers] = useState(lesgevers);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -25,15 +25,15 @@ export default function SchemaTabel({ lesgevers, groep, onLesgeversUpdated }) {
     setIsModalOpen(false);
   };
 
-  const handleUpdatedLesgevers = (updatedLesgevers) => {
-    const updatedLesgeversWithGroep = updatedLesgevers.map(
-      (updatedLesgever) => ({
-        ...updatedLesgever,
+  const handleCreatedLesgevers = (createdLesgevers) => {
+    const createdLesgeversWithGroep = createdLesgevers.map(
+      (createdLesgever) => ({
+        ...createdLesgever,
         groep_id: groep.groep_id,
       })
     );
     closeModal();
-    onLesgeversUpdated(updatedLesgeversWithGroep);
+    onLesgeversCreated(createdLesgeversWithGroep);
   };
 
   const types = {
@@ -73,7 +73,7 @@ export default function SchemaTabel({ lesgevers, groep, onLesgeversUpdated }) {
       <LesgeverModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        onSubmit={handleUpdatedLesgevers}
+        onSubmit={handleCreatedLesgevers}
         groep={groep}
         lesgevers={gesorteerdeLesgevers}
       />

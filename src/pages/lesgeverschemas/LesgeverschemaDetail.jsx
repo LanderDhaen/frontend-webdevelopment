@@ -1,4 +1,5 @@
 import useSWR from "swr";
+import { mutate } from "swr";
 import { getByID, getAll } from "../../api";
 import { useParams } from "react-router-dom";
 import AsyncData from "../../components/AsyncData";
@@ -14,6 +15,10 @@ export default function LesgeverschemaDetail() {
     error: schemaError,
     isLoading: schemaLoading,
   } = useSWR(id ? ["lesgeverschemas", id] : null, getByID);
+
+  const triggerReload = () => {
+    mutate(["lesgeverschemas", id]);
+  };
 
   const {
     data: lesgevers = [],
@@ -51,6 +56,7 @@ export default function LesgeverschemaDetail() {
               lesgevers={lesgevers}
               groepen={groepen}
               schema={schema[0]}
+              triggerReload={triggerReload}
             />
           )}
         </Center>

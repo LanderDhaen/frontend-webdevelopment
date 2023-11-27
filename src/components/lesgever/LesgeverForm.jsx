@@ -11,14 +11,14 @@ import {
   FormErrorMessage,
 } from "@chakra-ui/react";
 import Error from "../Error";
-import { save } from "../../api";
+import { post } from "../../api";
 import useSWRMutation from "swr/mutation";
 import * as Yup from "yup";
 
 export default function LesgeverForm({ groepen }) {
   const { trigger: saveLesgever, error: saveError } = useSWRMutation(
     "lesgevers",
-    save
+    post
   );
 
   const onSubmit = useCallback(

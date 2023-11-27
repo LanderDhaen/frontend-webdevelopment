@@ -1,20 +1,15 @@
-import { useParams } from "react-router-dom";
 import useSWR from "swr";
-import { getByID, getAll } from "../../api";
+import { getAll } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
-import LesgeverSchema from "../../components/lesgeverschema/Lesgeverschema";
+import LesgeverschemaForm from "../../components/lesgeverschema/LesgeverschemaForm";
 
 export default function ToevoegenOfAanpassenSchema() {
-  const { id } = useParams();
-
-  const { data: lesgeverschemas = [] } = useSWR("lesgeverschemas", getAll);
-
   const {
-    data: schema,
+    data: schemas = [],
     error: schemaError,
     isLoading: schemaLoading,
-  } = useSWR(id ? `lesgeverschemas/${id}` : null, getByID);
+  } = useSWR("lesgeverschemas", getAll);
 
   const {
     data: lesgevers = [],
@@ -23,10 +18,10 @@ export default function ToevoegenOfAanpassenSchema() {
   } = useSWR("lesgevers", getAll);
 
   const {
-    data: groepen = [],
-    error: groepError,
-    isLoading: groepLoading,
-  } = useSWR("groepen", getAll);
+    data: lessen = [],
+    error: lesError,
+    isLoading: lesLoading,
+  } = useSWR("lessen", getAll);
 
   const broodkruimels = [
     { link: "lesgeverschemas", label: "Lesgeverschemas" },
@@ -36,15 +31,15 @@ export default function ToevoegenOfAanpassenSchema() {
   return (
     <div>
       <AsyncData
-        loading={lesgeverLoading || schemaLoading || groepLoading}
-        error={lesgeverError || schemaError || groepError}
-        data={lesgevers || schema || groepen}
+        loading={lesgeverLoading || schemaLoading || lesLoading}
+        error={lesgeverError || schemaError || lesError}
+        data={lesgevers || schemas || lessen}
       >
         <Broodkruimels broodkruimels={broodkruimels} />
-        <LesgeverSchema
+        <LesgeverschemaForm
           lesgevers={lesgevers}
-          schema={lesgeverschemas[0]}
-          groepen={groepen}
+          lessen={lessen}
+          schemas={schemas}
         />
       </AsyncData>
     </div>

@@ -3,17 +3,17 @@ import {
   ModalOverlay,
   ModalContent,
   ModalHeader,
-  ModalFooter,
   ModalBody,
-  ModalCloseButton,
   Button,
   FormControl,
   FormLabel,
   Input,
-  Divider,
+  IconButton,
+  Flex,
 } from "@chakra-ui/react";
 import dierenMap from "../shared/DierenMap";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { FaTrash } from "react-icons/fa";
 
 export default function LesgeverModal({
   isOpen,
@@ -23,12 +23,12 @@ export default function LesgeverModal({
   lesgevers,
 }) {
   const dier = dierenMap[groep.groep_id] || dierenMap[8];
-  const [updatedLesgevers, setUpdatedLesgevers] = useState([...lesgevers]);
+  const [createdLesgevers, SetCreatedLesgevers] = useState([...lesgevers]);
 
   const handleLesgeverChange = (index, value) => {
-    const updated = [...updatedLesgevers];
-    updated[index] = { ...updated[index], lesgever_naam: value };
-    setUpdatedLesgevers(updated);
+    const created = [...createdLesgevers];
+    created[index] = { ...created[index], lesgever_naam: value };
+    SetCreatedLesgevers(created);
   };
 
   const maakLesgeverInput = () => {
@@ -49,10 +49,10 @@ export default function LesgeverModal({
         lesgeverInputs.push(
           <FormControl key={index} mb={4}>
             <FormLabel>{label}</FormLabel>
-            <Input
-              defaultValue={lesgever.lesgever_naam}
-              onChange={(e) => handleLesgeverChange(index, e.target.value)}
-            />
+            <Flex>
+              <Input defaultValue={lesgever.lesgever_naam} isReadOnly={true} />
+              <IconButton icon={<FaTrash />} colorScheme="red" ml={2} />
+            </Flex>
           </FormControl>
         );
       } else {
@@ -75,7 +75,7 @@ export default function LesgeverModal({
         colorScheme={dier.badgecolor}
         mt={5}
         mb={5}
-        onClick={() => onSubmit(updatedLesgevers)}
+        onClick={() => onSubmit(createdLesgevers)}
       >
         Toevoegen aan schema
       </Button>

@@ -8,21 +8,28 @@ import {
   Td,
   TableCaption,
 } from "@chakra-ui/react";
-
 import { useToast } from "@chakra-ui/react";
 
+import { useCallback } from "react";
 import useSWRMutation from "swr/mutation";
-import { save } from "../../api";
-
-import Logo from "../../assets/images/Logo.png";
-import GroepAvatar from "../shared/GroepAvatar";
+import { post, updateById } from "../../api";
 import SchemaTabel from "./SchemaTabel";
 import dierenMap from "../shared/DierenMap";
 
-export default function Lesgeverschema({ lesgevers, schema, groepen }) {
-  const { trigger: updateSchema, error: updateSchemaError } = useSWRMutation(
+export default function Lesgeverschema({
+  lesgevers,
+  schema,
+  groepen,
+  triggerReload,
+}) {
+  const { trigger: createSchema, error: updateSchemaError } = useSWRMutation(
     "lesgeverschemas",
-    save
+    post
+  );
+
+  const { trigger: updateSchema, error: deleteSchemaError } = useSWRMutation(
+    "lesgeverschemas",
+    updateById
   );
 
   const toast = useToast();
@@ -46,37 +53,37 @@ export default function Lesgeverschema({ lesgevers, schema, groepen }) {
     }
   };
 
-  const checkUpdatedLesgevers = (updatedLesgevers) => {
-    updatedLesgevers.forEach((updatedLesgever) => {
-      if (
-        lesgevers.some(
+  const checkCreatedLesgevers = useCallback(
+    async (createdLesgevers) => {
+      for (const createdLesgever of createdLesgevers) {
+        const existingLesgever = lesgevers.find(
           (lesgever) =>
             lesgever.lesgever_naam.toLowerCase() ===
-            updatedLesgever.lesgever_naam.toLowerCase()
-        )
-      ) {
-        updateSchema({
-          les_id: schema.les_id,
-          groep_id: updatedLesgever.groep_id,
-          lesgever_id: lesgevers.find(
-            (lesgever) =>
-              lesgever.lesgever_naam.toLowerCase() ===
-              updatedLesgever.lesgever_naam.toLowerCase()
-          ).lesgever_id,
-        });
+            createdLesgever.lesgever_naam.toLowerCase()
+        );
 
-        toonToast(
-          `Lesgever ${updatedLesgever.lesgever_naam} is toegewezen`,
-          "success"
-        );
-      } else {
-        toonToast(
-          `Lesgever ${updatedLesgever.lesgever_naam} bestaat niet`,
-          "error"
-        );
+        if (existingLesgever) {
+          await createSchema({
+            les_id: schema.les_id,
+            groep_id: createdLesgever.groep_id,
+            lesgever_id: existingLesgever.lesgever_id,
+          });
+
+          toonToast(
+            `Lesgever ${createdLesgever.lesgever_naam} is toegewezen`,
+            "success"
+          );
+          triggerReload();
+        } else {
+          toonToast(
+            `Lesgever ${createdLesgever.lesgever_naam} bestaat niet`,
+            "error"
+          );
+        }
       }
-    });
-  };
+    },
+    [lesgevers, schema.les_id, updateSchema, toonToast]
+  );
 
   return (
     <Center flex={1}>
@@ -102,14 +109,14 @@ export default function Lesgeverschema({ lesgevers, schema, groepen }) {
                     <SchemaTabel
                       lesgevers={gesorteerdeLesgevers(groep.groep_id)}
                       groep={groep}
-                      onLesgeversUpdated={checkUpdatedLesgevers}
+                      onLesgeversCreated={checkCreatedLesgevers}
                     />
                   </Td>
                   <Td>
                     <SchemaTabel
                       lesgevers={gesorteerdeLesgevers(groep.groep_id)}
                       groep={groep}
-                      onLesgeversUpdated={checkUpdatedLesgevers}
+                      onLesgeversCreated={checkCreatedLesgevers}
                     />
                   </Td>
                 </Tr>

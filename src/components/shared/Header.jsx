@@ -14,7 +14,7 @@ import {
   MenuDivider,
 } from "@chakra-ui/react";
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
-import logo from "../../assets/images/Logo.png";
+import Logo from "../../assets/images/Logo.png";
 import Sidebar from "./Sidebar";
 import { useAuth } from "../../contexts/Auth.context";
 
@@ -34,7 +34,7 @@ export default function Header() {
       <Flex alignItems="center" justifyContent="space-between">
         <Sidebar />
         <Box className="banner-logo" mr="10">
-          <Image boxSize="50px" objectFit="contain" src={logo} alt="Logo" />
+          <Image boxSize="50px" objectFit="contain" src={Logo} alt="Logo" />
         </Box>
         <Spacer />
         <Menu
