@@ -1,5 +1,5 @@
 import useSWR from "swr";
-import { getByID, getByGroepId } from "../../api";
+import { getByID, getAllBasedOnID } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
 import LesgeverTable from "../../components/lesgever/LesgeverTable";
@@ -20,7 +20,7 @@ export default function GroepLesgeverLijst() {
     data: lesgevers = [],
     isLoadingLesgevers,
     errorLesgevers,
-  } = useSWR(id ? ["groepen", id, "lesgevers"] : null, getByGroepId);
+  } = useSWR(id ? ["groepen", id, "lesgevers"] : null, getAllBasedOnID);
 
   const broodkruimels = [
     { link: "groepen", label: "Groepen" },

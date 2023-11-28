@@ -22,7 +22,7 @@ export async function getByID([url, id]) {
   return data;
 }
 
-export async function getByGroepId([url, id, parameter]) {
+export async function getAllBasedOnID([url, id, parameter]) {
   const { data } = await axios.get(`${url}/${id}/${parameter}`);
 
   return data;

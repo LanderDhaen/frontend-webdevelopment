@@ -1,5 +1,5 @@
 import useSWR from "swr";
-import { getByID, getByGroepId } from "../../api";
+import { getByID, getAllBasedOnID } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
 import GroepTabs from "../../components/groep/GroepTabs";
@@ -19,7 +19,10 @@ export default function GroepLesvoorbereidingen() {
     data: lesvoorbereidingen = [],
     isLoadingLesvoorbereidingen,
     errorLesvoorbereidingen,
-  } = useSWR(id ? ["groepen", id, "lesvoorbereidingen"] : null, getByGroepId);
+  } = useSWR(
+    id ? ["groepen", id, "lesvoorbereidingen"] : null,
+    getAllBasedOnID
+  );
 
   const broodkruimels =
     groep && groep.groep_id

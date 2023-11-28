@@ -1,6 +1,6 @@
 import useSWR from "swr";
 import { mutate } from "swr";
-import { getByID, getAll } from "../../api";
+import { getAllBasedOnID, getAll } from "../../api";
 import { useParams } from "react-router-dom";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
@@ -14,7 +14,7 @@ export default function LesgeverschemaDetail() {
     data: schema,
     error: schemaError,
     isLoading: schemaLoading,
-  } = useSWR(id ? ["lesgeverschemas", id] : null, getByID);
+  } = useSWR(id ? ["lessen", id, "lesgeverschemas"] : null, getAllBasedOnID);
 
   const triggerReload = () => {
     mutate(["lesgeverschemas", id]);

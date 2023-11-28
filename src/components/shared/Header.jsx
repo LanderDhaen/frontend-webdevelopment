@@ -8,11 +8,11 @@ import {
   MenuButton,
   MenuList,
   MenuItem,
-  Link,
   Spacer,
   MenuGroup,
   MenuDivider,
 } from "@chakra-ui/react";
+import { Link } from "react-router-dom";
 import { FaUserCircle, FaChevronDown } from "react-icons/fa";
 import Logo from "../../assets/images/Logo.png";
 import Sidebar from "./Sidebar";
@@ -22,12 +22,15 @@ export default function Header() {
   const [toonDropdown, setToonDropdown] = useState(false);
 
   const { isAuthed } = useAuth();
+  const { user } = useAuth();
+
+  console.log(user);
 
   const handleToonDropdown = () => {
     setToonDropdown(!toonDropdown);
   };
 
-  //  if (!isAuthed) return null;
+  if (!isAuthed) return null;
 
   return (
     <Box className="banner" p="2" boxShadow="md" mb={2}>
@@ -53,15 +56,15 @@ export default function Header() {
             <Flex align="center">
               <FaUserCircle size={30} />
               <Text ml="2" mr="2" mt="3.5">
-                Gebruikersnaam
+                {user ? user.lesgever_naam : "Gebruikersnaam"}
               </Text>
               <FaChevronDown />
             </Flex>
           </MenuButton>
           <MenuList width="max-content">
             <MenuGroup>
-              <MenuItem>
-                <Link to="/lesgevers">Mijn account</Link>
+              <MenuItem as={Link} to="/mymu">
+                Mijn account
               </MenuItem>
               <MenuItem>
                 <Link to="/lesgevers">Mijn agenda</Link>

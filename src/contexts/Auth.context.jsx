@@ -10,7 +10,7 @@ import useSWRMutation from "swr/mutation";
 import * as api from "../api";
 
 const JWT_TOKEN_KEY = "jwtToken";
-const USER_ID_KEY = "userId";
+const USER_ID_KEY = "lesgever_id";
 const AuthContext = createContext();
 
 export const useAuth = () => useContext(AuthContext);
@@ -37,16 +37,16 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback(
     async (email, password) => {
       try {
-        const { token, user } = await doLogin({
+        const { token, lesgever } = await doLogin({
           email,
           password,
         });
 
         setToken(token);
-        setUser(user);
+        setUser(lesgever);
 
         localStorage.setItem(JWT_TOKEN_KEY, token);
-        localStorage.setItem(USER_ID_KEY, user.id);
+        localStorage.setItem(USER_ID_KEY, lesgever.lesgever_id);
 
         return true;
       } catch (error) {

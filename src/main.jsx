@@ -22,6 +22,8 @@ import LesgeverschemaPage from "./pages/lesgeverschemas/LesgeverschemaPage";
 import LesgeverschemaDetail from "./pages/lesgeverschemas/LesgeverschemaDetail";
 import ToevoegenOfAanpassenSchema from "./pages/lesgeverschemas/ToevoegenOfAanpassenSchema";
 import { AuthProvider } from "./contexts/Auth.context";
+import PrivateRoute from "./components/PrivateRoute";
+import AccountPage from "./pages/account/AccountPage";
 
 const router = createBrowserRouter([
   {
@@ -29,11 +31,11 @@ const router = createBrowserRouter([
     element: <Root />,
     children: [
       { index: true, element: <Home /> },
-      { path: "/", element: <Home /> },
       { path: "/login", element: <Login /> },
       { path: "over", element: <Over /> },
       {
         path: "lesgevers",
+        element: <PrivateRoute />,
         children: [
           { index: true, element: <LesgeversPage /> },
           { path: "lijst", element: <LesgeverLijst /> },
@@ -48,6 +50,7 @@ const router = createBrowserRouter([
       },
       {
         path: "groepen",
+        element: <PrivateRoute />,
         children: [
           { index: true, element: <GroepenPage /> },
           {
@@ -68,6 +71,7 @@ const router = createBrowserRouter([
       },
       {
         path: "lesvoorbereidingen",
+        element: <PrivateRoute />,
         children: [
           { index: true, element: <LesvoorbereidingenPage /> },
           {
@@ -78,6 +82,7 @@ const router = createBrowserRouter([
       },
       {
         path: "lesgeverschemas",
+        element: <PrivateRoute />,
         children: [
           { index: true, element: <LesgeverschemaPage /> },
           {
@@ -89,6 +94,11 @@ const router = createBrowserRouter([
             element: <ToevoegenOfAanpassenSchema />,
           },
         ],
+      },
+      {
+        path: "mymu",
+        element: <PrivateRoute />,
+        children: [{ index: true, element: <AccountPage /> }],
       },
       { path: "*", element: <NotFound /> },
     ],
