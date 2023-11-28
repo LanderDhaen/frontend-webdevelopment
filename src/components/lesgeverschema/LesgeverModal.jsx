@@ -24,7 +24,8 @@ export default function LesgeverModal({
   const dier = dierenMap[groep.groep_id] || dierenMap[8];
 
   const createLesgeverList = () => {
-    // Sort lesgevers based on the types and lesgever_naam
+    // Sorteer lesgevers op type en dan op naam
+
     const types = {
       Verantwoordelijke: 1,
       "Vaste Lesgever": 2,
@@ -39,7 +40,8 @@ export default function LesgeverModal({
         : gesorteerd;
     });
 
-    // Process sorted lesgevers to create the lesgeverList
+    // Maken van de lesgeverlist
+
     const lesgeverList = [];
     for (let index = 0; index < groep.aantal_lesgevers; index++) {
       if (sortedLesgevers[index]) {
@@ -95,8 +97,13 @@ export default function LesgeverModal({
     >
       <ModalOverlay backdropFilter="blur(10px)" />
       <ModalContent>
-        <ModalHeader bg={dier.color}>
-          <GroepAvatar src={dier.src}></GroepAvatar>
+        <ModalHeader
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          bg={dier.color}
+        >
+          <GroepAvatar id={groep.groep_id}></GroepAvatar>
           Voeg lesgevers toe aan de {groep.groep_naam.toLowerCase()}
         </ModalHeader>
         <ModalBody>
@@ -111,9 +118,9 @@ export default function LesgeverModal({
             </FormControl>
           ))}
         </ModalBody>
-        <ModalFooter>
+        <ModalFooter display="flex" alignItems="center" justifyContent="center">
           <Button colorScheme={dier.badgecolor} mr={3} onClick={handleOnSubmit}>
-            Toevoegen aanschema
+            Toevoegen aan schema
           </Button>
         </ModalFooter>
       </ModalContent>

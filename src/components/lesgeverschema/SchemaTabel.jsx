@@ -24,6 +24,9 @@ export default function SchemaTabel({ lesgevers, groep, onSubmit }) {
   const closeModal = () => {
     setIsModalOpen(false);
   };
+
+  // Sorteer lesgevers op type en dan op naam
+
   const types = {
     Verantwoordelijke: 1,
     "Vaste Lesgever": 2,

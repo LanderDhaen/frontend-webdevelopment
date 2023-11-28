@@ -18,6 +18,7 @@ import {
   Td,
   Checkbox,
   ButtonGroup,
+  TableCaption,
 } from "@chakra-ui/react";
 import { useCallback } from "react";
 
@@ -81,9 +82,11 @@ export default function LesgeverschemaForm({ lesgevers, lessen, schemas }) {
 
   const lessenzonderschemas = filterLessen(lessen, schemas);
 
+  // Laden van de modal bij het openen van de pagina
+
   useEffect(() => {
-    openModal(); // Open the modal when the component is loaded
-  }, []); // Empty dependency array ensures that this effect runs only once
+    openModal();
+  }, []);
 
   useEffect(() => {
     const gesorteerd = [...lesgevers].sort((a, b) => {
@@ -98,7 +101,6 @@ export default function LesgeverschemaForm({ lesgevers, lessen, schemas }) {
 
   return (
     <Box>
-      <h1>Lesgeverschema aanmaken voor les {les}</h1>
       <Modal
         closeOnOverlayClick={false}
         isOpen={isModalOpen}
@@ -125,6 +127,9 @@ export default function LesgeverschemaForm({ lesgevers, lessen, schemas }) {
       </Modal>
       {les && (
         <Table>
+          <TableCaption placement="top" mt={0}>
+            Lesgevers zijn gesorteerd op groep
+          </TableCaption>
           <Thead>
             <Tr>
               <Th>Checkbox</Th>
