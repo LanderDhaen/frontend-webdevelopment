@@ -1,5 +1,5 @@
 import useSWR from "swr";
-import { getByID } from "../../api";
+import { getByID, getAllBasedOnID, getAll } from "../../api";
 import Account from "../../components/account/Account";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
@@ -14,6 +14,24 @@ export default function AccountPage() {
     isLoading: isLoading,
   } = useSWR(id ? ["lesgevers", id] : null, getByID);
 
+  const {
+    data: lessen = [],
+    error: errorLessen,
+    isLoading: isLoadingLessen,
+  } = useSWR("lessen", getAll);
+
+  const {
+    data: schemas = [],
+    error: errorSchemas,
+    isLoading: isLoadingSchemas,
+  } = useSWR(["lesgevers", id, "lesgeverschemas"], getAllBasedOnID);
+
+  const {
+    data: lessenreeksen = [],
+    error: errorLessenreeksen,
+    isLoading: isLoadingLessenreeksen,
+  } = useSWR("lessenreeksen", getAll);
+
   const broodkruimels = lesgever
     ? [{ link: "/mymu", label: "Mijn Account" }]
     : [];
@@ -22,7 +40,16 @@ export default function AccountPage() {
     <Flex flex="1" flexDirection="column">
       <AsyncData loading={isLoading} error={error} data={lesgever}>
         <Broodkruimels broodkruimels={broodkruimels} />
-        <Center flex="1">{lesgever && <Account lesgever={lesgever} />}</Center>
+        <Center flex="1">
+          {lesgever && (
+            <Account
+              lesgever={lesgever}
+              lessen={lessen}
+              schemas={schemas}
+              lessenreeksen={lessenreeksen}
+            />
+          )}
+        </Center>
       </AsyncData>
     </Flex>
   );

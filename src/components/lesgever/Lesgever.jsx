@@ -45,10 +45,7 @@ export default memo(function Lesgever({ lesgever, onDelete }) {
               <b>Geboortedatum:</b> {lesgever.geboortedatum}
             </Text>
             <Text mb={2}>
-              <b>Groep:</b>{" "}
-              <Badge variant="subtle" colorScheme={dier.badgecolor}>
-                {lesgever.groep.groep_naam}
-              </Badge>
+              <b>Groep:</b> {lesgever.groep.groep_naam}
             </Text>
             <Text mb={2}>
               <b>Type lesgever:</b> {lesgever.type}
