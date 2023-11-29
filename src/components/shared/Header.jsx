@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Box,
   Flex,
@@ -17,18 +17,21 @@ import { FaUserCircle, FaChevronDown } from "react-icons/fa";
 import Logo from "../../assets/images/Logo.png";
 import Sidebar from "./Sidebar";
 import { useAuth } from "../../contexts/Auth.context";
+import { getByID } from "../../api";
+import useSWR from "swr";
 
 export default function Header() {
   const [toonDropdown, setToonDropdown] = useState(false);
 
   const { isAuthed } = useAuth();
-  const { user } = useAuth();
-
-  console.log(user);
 
   const handleToonDropdown = () => {
     setToonDropdown(!toonDropdown);
   };
+
+  const id = localStorage.getItem("lesgever_id");
+
+  const { data: lesgever } = useSWR(id ? ["lesgevers", id] : null, getByID);
 
   if (!isAuthed) return null;
 
@@ -56,7 +59,7 @@ export default function Header() {
             <Flex align="center">
               <FaUserCircle size={30} />
               <Text ml="2" mr="2" mt="3.5">
-                {user ? user.lesgever_naam : "Gebruikersnaam"}
+                {lesgever ? lesgever.lesgever_naam : "Gebruikersnaam"}
               </Text>
               <FaChevronDown />
             </Flex>

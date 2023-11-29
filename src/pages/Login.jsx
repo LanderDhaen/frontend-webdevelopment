@@ -1,3 +1,15 @@
+import {
+  Flex,
+  Box,
+  FormControl,
+  FormLabel,
+  Input,
+  Stack,
+  Button,
+  Heading,
+  Text,
+  useColorModeValue,
+} from "@chakra-ui/react";
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
@@ -46,49 +58,58 @@ export default function Login() {
 
   return (
     <FormProvider {...methods}>
-      <div className="container">
-        <form
-          className="d-flex flex-column"
-          onSubmit={handleSubmit(handleLogin)}
-        >
-          <h1>Sign in</h1>
-          <Error error={error} /> {/* 👈 5 */}
-          <LabelInput
-            label="email"
-            type="text"
-            name="email"
-            placeholder="your@email.com"
-            validationRules={validationRules.email}
-          />
-          <LabelInput
-            label="password"
-            type="password"
-            name="password"
-            validationRules={validationRules.password}
-          />
-          <div className="clearfix">
-            <div className="btn-group float-end">
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={loading}
-              >
-                {/* 👆 4 */}
-                Sign in
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-light"
-                onClick={handleCancel}
-              >
-                {/* 👆 6*/}
-                Cancel
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
+      <Flex
+        align={"center"}
+        justify={"center"}
+        bg={useColorModeValue("gray.50", "gray.800")}
+        flex="1"
+      >
+        <Stack spacing={8} mx={"auto"} maxW={"lg"} py={12} px={6}>
+          <Stack align={"center"}>
+            <Heading fontSize={"4xl"}>Log in op je MyMu account</Heading>
+            <Text fontSize={"lg"} color={"gray.600"}>
+              om gebruik te maken van deze <b>feature</b>
+            </Text>
+          </Stack>
+          <Box
+            rounded={"lg"}
+            bg={useColorModeValue("white", "gray.700")}
+            boxShadow={"lg"}
+            p={8}
+          >
+            <form onSubmit={handleSubmit(handleLogin)}>
+              <Stack spacing={4}>
+                <LabelInput
+                  label="Je e-mailadres"
+                  type="text"
+                  name="email"
+                  placeholder="your@email.com"
+                  validationRules={validationRules.email}
+                />
+                <LabelInput
+                  label="Je wachtwoord"
+                  type="password"
+                  name="password"
+                  validationRules={validationRules.password}
+                />
+                <Stack spacing={10}>
+                  <Button
+                    type="submit"
+                    bg={"blue.400"}
+                    color={"white"}
+                    _hover={{
+                      bg: "blue.500",
+                    }}
+                    disabled={loading}
+                  >
+                    Inloggen
+                  </Button>
+                </Stack>
+              </Stack>
+            </form>
+          </Box>
+        </Stack>
+      </Flex>
     </FormProvider>
   );
 }
