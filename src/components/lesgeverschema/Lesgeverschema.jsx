@@ -21,7 +21,7 @@ export default function Lesgeverschema({
   lesgevers,
   schema,
   groepen,
-  triggerReload,
+  onUpdate,
 }) {
   const { trigger: createSchema, error: updateSchemaError } = useSWRMutation(
     "lesgeverschemas",
@@ -56,6 +56,8 @@ export default function Lesgeverschema({
 
   const checkCreatedLesgevers = useCallback(
     async (createdLesgevers) => {
+      // console.log(createdLesgevers);
+
       // Controleren of de input wel een lesgever is
       for (const createdLesgever of createdLesgevers) {
         const existingLesgever = lesgevers.find(
@@ -92,7 +94,7 @@ export default function Lesgeverschema({
             );
           }
 
-          triggerReload();
+          onUpdate();
         } else {
           toonToast(
             `Lesgever ${createdLesgever.lesgever_naam} bestaat niet`,
@@ -101,14 +103,7 @@ export default function Lesgeverschema({
         }
       }
     },
-    [
-      lesgevers,
-      schema.les_id,
-      updateSchema,
-      createSchema,
-      toonToast,
-      triggerReload,
-    ]
+    [lesgevers, schema.les_id, updateSchema, createSchema, toonToast, onUpdate]
   );
   return (
     <Center flex={1}>

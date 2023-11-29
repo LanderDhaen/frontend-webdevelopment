@@ -11,7 +11,7 @@ import {
   ModalFooter,
 } from "@chakra-ui/react";
 import dierenMap from "../shared/DierenMap";
-import { useCallback, useState } from "react";
+import { useEffect, useState } from "react";
 import GroepAvatar from "../shared/GroepAvatar";
 
 export default function LesgeverModal({
@@ -61,7 +61,11 @@ export default function LesgeverModal({
     return lesgeverList;
   };
 
-  const [lesgeverList, setLesgeverList] = useState(createLesgeverList());
+  const [lesgeverList, setLesgeverList] = useState([]);
+
+  useEffect(() => {
+    setLesgeverList(createLesgeverList());
+  }, [lesgevers]);
 
   const label = (index) => {
     if (index === 0 || index === 1) {
@@ -86,6 +90,7 @@ export default function LesgeverModal({
       (lesgever) => lesgever.lesgever_naam
     );
     onSubmit(filteredLesgeverList);
+    onClose();
   };
 
   return (
