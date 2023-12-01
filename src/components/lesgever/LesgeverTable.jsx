@@ -34,7 +34,7 @@ export default function LesgeverTable({ lesgevers, color }) {
     Redder: 2,
     Verantwoordelijke: 3,
     "Vaste Lesgever": 4,
-    "Reserve lesgever": 5,
+    "Reserve Lesgever": 5,
   };
 
   const diplomas = {
@@ -49,25 +49,21 @@ export default function LesgeverTable({ lesgevers, color }) {
     const gesorteerd = [...lesgevers].sort((a, b) => {
       switch (sorteerOptie) {
         case "type":
-          const gesorteerd = types[a.type] - types[b.type];
-          return gesorteerd === 0
-            ? a.lesgever_naam.localeCompare(b.lesgever_naam)
-            : gesorteerd;
+          return types[a.type] - types[b.type] || a.lesgever_id - b.lesgever_id;
 
         case "diploma":
-          const gesorteerdDiploma = diplomas[a.diploma] - diplomas[b.diploma];
-          return gesorteerdDiploma === 0
-            ? a.lesgever_naam.localeCompare(b.lesgever_naam)
-            : gesorteerdDiploma;
+          return (
+            diplomas[a.diploma] - diplomas[b.diploma] ||
+            a.lesgever_id - b.lesgever_id
+          );
 
         case "groep.groep_id":
-          const gesorteerdGroep = a.groep.groep_id - b.groep.groep_id;
-          return gesorteerdGroep === 0
-            ? a.lesgever_naam.localeCompare(b.lesgever_naam)
-            : gesorteerdGroep;
+          return (
+            a.groep.groep_id - b.groep.groep_id || a.lesgever_id - b.lesgever_id
+          );
 
         default:
-          return a.lesgever_naam.localeCompare(b.lesgever_naam);
+          return a.lesgever_id - b.lesgever_id;
       }
     });
     setGesorteerdeLesgevers(gesorteerd);
