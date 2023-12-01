@@ -75,7 +75,7 @@ export default function LesgeverschemaForm({ lesgevers, lessen, schemas }) {
           lesgever_id: lesgever.lesgever_id,
         });
       }
-      navigate("/lesgeverschemas");
+      navigate("/lesgeverschemas/");
     },
     [createSchema, les, navigate]
   );

@@ -19,12 +19,12 @@ import Sidebar from "./Sidebar";
 import { useAuth } from "../../contexts/Auth.context";
 import { getByID } from "../../api";
 import useSWR from "swr";
+import HasRoles from "../HasRoles";
 
 export default function Header() {
   const [toonDropdown, setToonDropdown] = useState(false);
 
-  const { isAuthed } = useAuth();
-  const { id } = useAuth();
+  const { isAuthed, id } = useAuth();
 
   const handleToonDropdown = () => {
     setToonDropdown(!toonDropdown);
@@ -68,9 +68,11 @@ export default function Header() {
               <MenuItem as={Link} to="/mymu">
                 Mijn account
               </MenuItem>
-              <MenuItem as={Link} to="/agenda">
-                Mijn agenda
-              </MenuItem>
+              <HasRoles roles={["admin"]}>
+                <MenuItem as={Link} to="/agenda">
+                  Mijn agenda
+                </MenuItem>
+              </HasRoles>
             </MenuGroup>
             <MenuDivider />
             <MenuItem>

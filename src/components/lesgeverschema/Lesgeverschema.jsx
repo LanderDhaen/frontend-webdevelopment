@@ -56,8 +56,6 @@ export default function Lesgeverschema({
 
   const checkCreatedLesgevers = useCallback(
     async (createdLesgevers) => {
-      // console.log(createdLesgevers);
-
       // Controleren of de input wel een lesgever is
       for (const createdLesgever of createdLesgevers) {
         const existingLesgever = lesgevers.find(

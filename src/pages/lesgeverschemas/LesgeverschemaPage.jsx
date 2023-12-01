@@ -36,7 +36,10 @@ export default function LesgeverschemaPage() {
             <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
               <TabList>
                 {lesgeverschemas.map((schema) => (
-                  <AnimatedButton to={`/lesgeverschemas/${schema.les_id}`}>
+                  <AnimatedButton
+                    key={schema.les_id}
+                    to={`/lesgeverschemas/${schema.les_id}`}
+                  >
                     Les {schema.les_id}
                   </AnimatedButton>
                 ))}

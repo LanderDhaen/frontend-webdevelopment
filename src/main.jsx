@@ -36,7 +36,7 @@ const router = createBrowserRouter([
       { path: "over", element: <Over /> },
       {
         path: "lesgevers",
-        element: <PrivateRoute />,
+        element: <PrivateRoute roles={["user"]} />,
         children: [
           { index: true, element: <LesgeversPage /> },
           { path: "lijst", element: <LesgeverLijst /> },
@@ -51,7 +51,7 @@ const router = createBrowserRouter([
       },
       {
         path: "groepen",
-        element: <PrivateRoute />,
+        element: <PrivateRoute roles={["user"]} />,
         children: [
           { index: true, element: <GroepenPage /> },
           {
@@ -72,7 +72,7 @@ const router = createBrowserRouter([
       },
       {
         path: "lesvoorbereidingen",
-        element: <PrivateRoute />,
+        element: <PrivateRoute roles={["user"]} />,
         children: [
           { index: true, element: <LesvoorbereidingenPage /> },
           {
@@ -83,7 +83,7 @@ const router = createBrowserRouter([
       },
       {
         path: "lesgeverschemas",
-        element: <PrivateRoute />,
+        element: <PrivateRoute roles={["user"]} />,
         children: [
           { index: true, element: <LesgeverschemaPage /> },
           {
@@ -98,12 +98,12 @@ const router = createBrowserRouter([
       },
       {
         path: "mymu",
-        element: <PrivateRoute />,
+        element: <PrivateRoute roles={["user"]} />,
         children: [{ index: true, element: <AccountPage /> }],
       },
       {
         path: "agenda",
-        element: <PrivateRoute />,
+        element: <PrivateRoute roles={["admin"]} />,
         children: [{ index: true, element: <AgendaPage /> }],
       },
       { path: "*", element: <NotFound /> },

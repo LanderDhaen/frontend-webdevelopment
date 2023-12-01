@@ -12,6 +12,7 @@ import useSWR from "swr";
 
 const JWT_TOKEN_KEY = "jwtToken";
 const USER_ID_KEY = "lesgever_id";
+const USER_ROLES_KEY = "roles";
 const AuthContext = createContext();
 
 export const useAuth = () => useContext(AuthContext);
@@ -19,6 +20,7 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY));
   const [id, setId] = useState(localStorage.getItem(USER_ID_KEY));
+  const [roles, setRoles] = useState(localStorage.getItem(USER_ROLES_KEY));
   const [ready, setReady] = useState(false);
   const [isAuthed, setIsAuthed] = useState(false);
 
@@ -43,16 +45,18 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback(
     async (email, password) => {
       try {
-        const { token, lesgever_id } = await doLogin({
+        const { token, lesgever_id, roles } = await doLogin({
           email,
           password,
         });
 
         setToken(token);
         setId(lesgever_id);
+        setRoles(roles);
 
         localStorage.setItem(JWT_TOKEN_KEY, token);
         localStorage.setItem(USER_ID_KEY, lesgever_id);
+        localStorage.setItem(USER_ROLES_KEY, roles);
 
         return true;
       } catch (error) {
@@ -61,6 +65,17 @@ export const AuthProvider = ({ children }) => {
       }
     },
     [doLogin]
+  );
+
+  const checkRoles = useCallback(
+    (allowedRoles) => {
+      if (!isAuthed || !lesgever) {
+        return false;
+      }
+
+      return allowedRoles.some((rol) => roles.includes(rol));
+    },
+    [lesgever, isAuthed]
   );
 
   const logout = useCallback(() => {
@@ -80,10 +95,24 @@ export const AuthProvider = ({ children }) => {
       isAuthed,
       ready,
       loading,
+      roles,
+      checkRoles,
       login,
       logout,
     }),
-    [token, lesgever, id, error, isAuthed, ready, loading, login, logout]
+    [
+      token,
+      lesgever,
+      id,
+      error,
+      isAuthed,
+      ready,
+      loading,
+      roles,
+      checkRoles,
+      login,
+      logout,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
