@@ -8,6 +8,7 @@ import {
 } from "react";
 import useSWRMutation from "swr/mutation";
 import * as api from "../api";
+import useSWR from "swr";
 
 const JWT_TOKEN_KEY = "jwtToken";
 const USER_ID_KEY = "lesgever_id";
@@ -17,7 +18,7 @@ export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY));
-  const [user, setUser] = useState(null);
+  const [id, setId] = useState(localStorage.getItem(USER_ID_KEY));
   const [ready, setReady] = useState(false);
   const [isAuthed, setIsAuthed] = useState(false);
 
@@ -25,7 +26,6 @@ export const AuthProvider = ({ children }) => {
     api.setAuthToken(token);
     setIsAuthed(Boolean(token));
     setReady(true);
-    // TODO: user ophalen eventueel
   }, [token]);
 
   const {
@@ -34,19 +34,25 @@ export const AuthProvider = ({ children }) => {
     trigger: doLogin,
   } = useSWRMutation("lesgevers/login", api.post);
 
+  const {
+    data: lesgever,
+    error: errorLesgever,
+    isLoading: isLoadingLesgever,
+  } = useSWR(id ? ["lesgevers", id] : null, api.getByID);
+
   const login = useCallback(
     async (email, password) => {
       try {
-        const { token, lesgever } = await doLogin({
+        const { token, lesgever_id } = await doLogin({
           email,
           password,
         });
 
         setToken(token);
-        setUser(lesgever);
+        setId(lesgever_id);
 
         localStorage.setItem(JWT_TOKEN_KEY, token);
-        localStorage.setItem(USER_ID_KEY, lesgever.lesgever_id);
+        localStorage.setItem(USER_ID_KEY, lesgever_id);
 
         return true;
       } catch (error) {
@@ -59,7 +65,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = useCallback(() => {
     setToken(null);
-    setUser(null);
+    setId(null);
 
     localStorage.removeItem(JWT_TOKEN_KEY);
     localStorage.removeItem(USER_ID_KEY);
@@ -68,7 +74,8 @@ export const AuthProvider = ({ children }) => {
   const value = useMemo(
     () => ({
       token,
-      user,
+      lesgever,
+      id,
       error,
       isAuthed,
       ready,
@@ -76,7 +83,7 @@ export const AuthProvider = ({ children }) => {
       login,
       logout,
     }),
-    [token, user, error, isAuthed, ready, loading, login, logout]
+    [token, lesgever, id, error, isAuthed, ready, loading, login, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

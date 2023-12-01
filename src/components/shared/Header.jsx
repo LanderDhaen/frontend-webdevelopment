@@ -24,12 +24,11 @@ export default function Header() {
   const [toonDropdown, setToonDropdown] = useState(false);
 
   const { isAuthed } = useAuth();
+  const { id } = useAuth();
 
   const handleToonDropdown = () => {
     setToonDropdown(!toonDropdown);
   };
-
-  const id = localStorage.getItem("lesgever_id");
 
   const { data: lesgever } = useSWR(id ? ["lesgevers", id] : null, getByID);
 
@@ -69,8 +68,8 @@ export default function Header() {
               <MenuItem as={Link} to="/mymu">
                 Mijn account
               </MenuItem>
-              <MenuItem>
-                <Link to="/lesgevers">Mijn agenda</Link>
+              <MenuItem as={Link} to="/agenda">
+                Mijn agenda
               </MenuItem>
             </MenuGroup>
             <MenuDivider />

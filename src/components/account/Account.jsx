@@ -24,7 +24,6 @@ export default function Account({ lesgever, lessen, schemas, lessenreeksen }) {
         (les) => les.lessenreeks.lessenreeks_id === gekozenLessenreeks
       )
     );
-    console.log(gefilterdeLessen);
   }, [gekozenLessenreeks]);
 
   return (

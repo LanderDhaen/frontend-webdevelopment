@@ -24,6 +24,7 @@ import ToevoegenOfAanpassenSchema from "./pages/lesgeverschemas/ToevoegenOfAanpa
 import { AuthProvider } from "./contexts/Auth.context";
 import PrivateRoute from "./components/PrivateRoute";
 import AccountPage from "./pages/account/AccountPage";
+import AgendaPage from "./pages/account/AgendaPage";
 
 const router = createBrowserRouter([
   {
@@ -99,6 +100,11 @@ const router = createBrowserRouter([
         path: "mymu",
         element: <PrivateRoute />,
         children: [{ index: true, element: <AccountPage /> }],
+      },
+      {
+        path: "agenda",
+        element: <PrivateRoute />,
+        children: [{ index: true, element: <AgendaPage /> }],
       },
       { path: "*", element: <NotFound /> },
     ],

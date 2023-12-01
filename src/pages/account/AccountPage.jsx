@@ -4,9 +4,10 @@ import Account from "../../components/account/Account";
 import AsyncData from "../../components/AsyncData";
 import Broodkruimels from "../../components/shared/Broodkruimels";
 import { Flex, Center } from "@chakra-ui/react";
+import { useAuth } from "../../contexts/Auth.context";
 
 export default function AccountPage() {
-  const id = localStorage.getItem("lesgever_id");
+  const { id } = useAuth();
 
   const {
     data: lesgever,
@@ -38,7 +39,16 @@ export default function AccountPage() {
 
   return (
     <Flex flex="1" flexDirection="column">
-      <AsyncData loading={isLoading} error={error} data={lesgever}>
+      <AsyncData
+        loading={
+          isLoading ||
+          isLoadingLessen ||
+          isLoadingLessenreeksen ||
+          isLoadingSchemas
+        }
+        error={error || errorLessen || errorLessenreeksen || errorSchemas}
+        data={lesgever}
+      >
         <Broodkruimels broodkruimels={broodkruimels} />
         <Center flex="1">
           {lesgever && (
