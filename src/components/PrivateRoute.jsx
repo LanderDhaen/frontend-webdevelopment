@@ -22,7 +22,7 @@ export default function PrivateRoute({ roles }) {
 
   const hasRole = checkRoles(roles);
 
-  if (isAuthed && hasRole) {
+  if (isAuthed) {
     return <Outlet />;
   }
 

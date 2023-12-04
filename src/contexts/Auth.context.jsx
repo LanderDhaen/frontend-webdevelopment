@@ -73,6 +73,8 @@ export const AuthProvider = ({ children }) => {
         return false;
       }
 
+      console.log(roles);
+
       return allowedRoles.some((rol) => roles.includes(rol));
     },
     [lesgever, isAuthed]
@@ -81,9 +83,11 @@ export const AuthProvider = ({ children }) => {
   const logout = useCallback(() => {
     setToken(null);
     setId(null);
+    setRoles(null);
 
     localStorage.removeItem(JWT_TOKEN_KEY);
     localStorage.removeItem(USER_ID_KEY);
+    localStorage.removeItem(USER_ROLES_KEY);
   }, []);
 
   const value = useMemo(
