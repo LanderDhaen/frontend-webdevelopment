@@ -6,11 +6,11 @@ import {
   CardBody,
   Heading,
   Text,
-  Badge,
   Button,
   Center,
   Divider,
 } from "@chakra-ui/react";
+import HasRoles from "../HasRoles";
 
 import { FaRegTrashAlt } from "react-icons/fa";
 import { useCallback, memo } from "react";
@@ -64,14 +64,16 @@ export default memo(function Lesgever({ lesgever, onDelete }) {
               <b>GSM:</b> {lesgever.GSM}
             </Text>
             <Divider borderColor={dier.color} borderBottomWidth={2} />
-            <Button
-              variant="outline"
-              _hover={{ bg: dier.color, color: "white" }}
-              leftIcon={<FaRegTrashAlt />}
-              onClick={handleDelete}
-            >
-              Verwijder deze lesgever
-            </Button>
+            <HasRoles roles={["admin"]}>
+              <Button
+                variant="outline"
+                _hover={{ bg: dier.color, color: "white" }}
+                leftIcon={<FaRegTrashAlt />}
+                onClick={handleDelete}
+              >
+                Verwijder deze lesgever
+              </Button>
+            </HasRoles>
           </CardBody>
         </Stack>
       </Card>

@@ -73,8 +73,6 @@ export const AuthProvider = ({ children }) => {
         return false;
       }
 
-      console.log(roles);
-
       return allowedRoles.some((rol) => roles.includes(rol));
     },
     [lesgever, isAuthed]

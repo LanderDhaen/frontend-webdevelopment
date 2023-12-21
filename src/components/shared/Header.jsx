@@ -75,9 +75,11 @@ export default function Header() {
               </HasRoles>
             </MenuGroup>
             <MenuDivider />
-            <MenuItem>
-              <Link to="/lesgevers">Uitloggen</Link>
-            </MenuItem>
+            <HasRoles roles={["user"]}>
+              <MenuItem>
+                <Link to="/logout">Uitloggen</Link>
+              </MenuItem>
+            </HasRoles>
           </MenuList>
         </Menu>
       </Flex>

@@ -25,6 +25,7 @@ import { AuthProvider } from "./contexts/Auth.context";
 import PrivateRoute from "./components/PrivateRoute";
 import AccountPage from "./pages/account/AccountPage";
 import AgendaPage from "./pages/account/AgendaPage";
+import Logout from "./pages/Logout";
 
 const router = createBrowserRouter([
   {
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: "/login", element: <Login /> },
+      { path: "/logout", element: <Logout /> },
       { path: "over", element: <Over /> },
       {
         path: "lesgevers",
