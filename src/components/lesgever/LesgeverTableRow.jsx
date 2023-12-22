@@ -16,11 +16,7 @@ import dierenMap from "../shared/DierenMap";
 import Aanwezigheidsbadge from "../shared/Aanwezigheidsbadge";
 import GroepAvatar from "../shared/GroepAvatar";
 
-export default function LesgeverTableRow({
-  lesgever,
-  gekozenLesgever,
-  handleGekozenLesgever,
-}) {
+export default function LesgeverTableRow({ lesgever, gekozenLesgever }) {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   const dier = dierenMap[lesgever.groep.groep_id] || dierenMap[8];
@@ -38,7 +34,7 @@ export default function LesgeverTableRow({
               pathname: `/lesgevers/${lesgever.lesgever_id}`,
             }}
           >
-            <Box ml={2}>
+            <Box ml={2} data-cy={`lesgever_${lesgever.lesgever_naam}`}>
               {lesgever.lesgever_naam}
               <Aanwezigheidsbadge
                 aanwezigheidspercentage={lesgever.aanwezigheidspercentage}

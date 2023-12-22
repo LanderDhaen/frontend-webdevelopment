@@ -85,12 +85,14 @@ export default function Login() {
                   name="email"
                   placeholder="your@email.com"
                   validationRules={validationRules.email}
+                  data-cy="email_input"
                 />
                 <LabelInput
                   label="Je wachtwoord"
                   type="password"
                   name="password"
                   validationRules={validationRules.password}
+                  data-cy="password_input"
                 />
                 <Stack spacing={10}>
                   <Button
@@ -101,6 +103,7 @@ export default function Login() {
                       bg: "blue.500",
                     }}
                     disabled={loading}
+                    data-cy="submit_button"
                   >
                     Inloggen
                   </Button>

@@ -100,7 +100,7 @@ export default function LesgeverTable({ lesgevers, color }) {
           </Stack>
         </RadioGroup>
       </Box>
-      <Table variant="simple">
+      <Table variant="simple" data-cy="lesgever_table">
         <Thead>
           <Tr>
             <Th>Naam</Th>

@@ -29,6 +29,7 @@ export default memo(function Lesgever({ lesgever, onDelete }) {
         overflow="hidden"
         variant="elevated"
         boxShadow="md"
+        data-cy="lesgever"
       >
         <Image
           objectFit="cover"
@@ -39,28 +40,30 @@ export default memo(function Lesgever({ lesgever, onDelete }) {
 
         <Stack>
           <CardBody align="start">
-            <Heading size="md2">{lesgever.lesgever_naam}</Heading>
+            <Heading size="md2" data-cy="lesgever_naam">
+              {lesgever.lesgever_naam}
+            </Heading>
             <Divider borderColor={dier.color} borderBottomWidth={2} />
-            <Text mb={2}>
+            <Text mb={2} data-cy="geboortedatum">
               <b>Geboortedatum:</b> {lesgever.geboortedatum}
             </Text>
-            <Text mb={2}>
+            <Text mb={2} data-cy="groep_naam">
               <b>Groep:</b> {lesgever.groep.groep_naam}
             </Text>
-            <Text mb={2}>
+            <Text mb={2} data-cy="type">
               <b>Type lesgever:</b> {lesgever.type}
             </Text>
-            <Text mb={2}>
+            <Text mb={2} data-cy="aanwezigheidspercentage">
               <b>Aanwezigheidspercentage:</b> {lesgever.aanwezigheidspercentage}
               %
             </Text>
-            <Text mb={2}>
+            <Text mb={2} data-cy="diploma">
               <b>Diploma:</b> {lesgever.diploma}
             </Text>
-            <Text mb={2}>
+            <Text mb={2} data-cy="email">
               <b>Email:</b> {lesgever.email}
             </Text>
-            <Text mb={2}>
+            <Text mb={2} data-cy="gsm">
               <b>GSM:</b> {lesgever.GSM}
             </Text>
             <Divider borderColor={dier.color} borderBottomWidth={2} />
@@ -70,6 +73,7 @@ export default memo(function Lesgever({ lesgever, onDelete }) {
                 _hover={{ bg: dier.color, color: "white" }}
                 leftIcon={<FaRegTrashAlt />}
                 onClick={handleDelete}
+                data-cy="delete_lesgever"
               >
                 Verwijder deze lesgever
               </Button>

@@ -36,12 +36,6 @@ export const AuthProvider = ({ children }) => {
     trigger: doLogin,
   } = useSWRMutation("lesgevers/login", api.post);
 
-  const {
-    data: lesgever,
-    error: errorLesgever,
-    isLoading: isLoadingLesgever,
-  } = useSWR(id ? ["lesgevers", id] : null, api.getByID);
-
   const login = useCallback(
     async (email, password) => {
       try {
@@ -69,13 +63,13 @@ export const AuthProvider = ({ children }) => {
 
   const checkRoles = useCallback(
     (allowedRoles) => {
-      if (!isAuthed || !lesgever) {
+      if (!isAuthed) {
         return false;
       }
 
       return allowedRoles.some((rol) => roles.includes(rol));
     },
-    [lesgever, isAuthed]
+    [isAuthed]
   );
 
   const logout = useCallback(() => {
@@ -91,7 +85,6 @@ export const AuthProvider = ({ children }) => {
   const value = useMemo(
     () => ({
       token,
-      lesgever,
       id,
       error,
       isAuthed,
@@ -104,7 +97,6 @@ export const AuthProvider = ({ children }) => {
     }),
     [
       token,
-      lesgever,
       id,
       error,
       isAuthed,

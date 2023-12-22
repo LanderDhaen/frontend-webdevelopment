@@ -139,13 +139,6 @@ export default function Lesgeverschema({
                         onSubmit={checkCreatedLesgevers}
                       />
                     </Td>
-                    <Td>
-                      <SchemaTabel
-                        lesgevers={gesorteerdeLesgevers(groep.groep_id)}
-                        groep={groep}
-                        onSubmit={checkCreatedLesgevers}
-                      />
-                    </Td>
                   </Tr>
                 </Tbody>
               </Table>

@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "lesgever_id": 1,
+      "lesgever_naam": "Lander Dhaen",
+      "geboortedatum": "2001-04-29T22:00:00.000Z",
+      "type": "Lesvrij",
+      "aanwezigheidspercentage": 100,
+      "diploma": "Redder",
+      "imageURL": "",
+      "email": "lander.dhaen@gmail.com",
+      "GSM": "0491882278",
+      "groep": {
+        "groep_id": 8,
+        "groep_naam": "Losse lesgevers",
+        "beschrijving": "Visie-cel, Coördinatoren, Stuurgroep",
+        "aantal_lesgevers": 4
+      },
+      "roles": ["admin", "user"]
+    },
+    {
+      "lesgever_id": 2,
+      "lesgever_naam": "Robbe De Back-End",
+      "geboortedatum": "2001-04-29T22:00:00.000Z",
+      "type": "Verantwoordelijke",
+      "aanwezigheidspercentage": 95,
+      "diploma": "Initiator",
+      "imageURL": "",
+      "email": "robbe.debackend@move-united.be",
+      "GSM": "0477777777",
+      "groep": {
+        "groep_id": 7,
+        "groep_naam": "Dolfijnen",
+        "beschrijving": "Verfijnen drie slagen, afstand- en reddend zwemmen",
+        "aantal_lesgevers": 5
+      },
+      "roles": ["admin", "user"]
+    },
+    {
+      "lesgever_id": 3,
+      "lesgever_naam": "Hannah Van den Steen",
+      "geboortedatum": "2001-04-29T22:00:00.000Z",
+      "type": "Vaste Lesgever",
+      "aanwezigheidspercentage": 100,
+      "diploma": "Leerkracht LO",
+      "imageURL": "",
+      "email": "lander.dhaen@move-united.be",
+      "GSM": "0499999999",
+      "groep": {
+        "groep_id": 3,
+        "groep_naam": "Waterschildpadden",
+        "beschrijving": "Watergewenning, ontdekken diep",
+        "aantal_lesgevers": 6
+      },
+      "roles": ["admin", "user"]
+    },
+    {
+      "lesgever_id": 4,
+      "lesgever_naam": "Evert Walravens",
+      "geboortedatum": "2001-04-29T22:00:00.000Z",
+      "type": "Verantwoordelijke",
+      "aanwezigheidspercentage": 0,
+      "diploma": "Leerkracht LO",
+      "imageURL": "",
+      "email": "evert.walravens@move-united.be",
+      "GSM": "0490000000",
+      "groep": {
+        "groep_id": 7,
+        "groep_naam": "Dolfijnen",
+        "beschrijving": "Verfijnen drie slagen, afstand- en reddend zwemmen",
+        "aantal_lesgevers": 5
+      },
+      "roles": ["user"]
+    }
+  ],
+  "count": 4
+}

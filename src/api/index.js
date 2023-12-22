@@ -38,7 +38,6 @@ export const updateById = async (url, { arg: body }) => {
 };
 
 export async function post(url, { arg: body }) {
-  console.log(body);
   const { data } = await axios.post(`${url}`, body);
   return data;
 }
