@@ -38,7 +38,7 @@ const router = createBrowserRouter([
       { path: "over", element: <Over /> },
       {
         path: "lesgevers",
-        element: <PrivateRoute roles={["user"]} />,
+        element: <PrivateRoute roles={["admin"]} />,
         children: [
           { index: true, element: <LesgeversPage /> },
           { path: "lijst", element: <LesgeverLijst /> },
@@ -53,7 +53,7 @@ const router = createBrowserRouter([
       },
       {
         path: "groepen",
-        element: <PrivateRoute roles={["user"]} />,
+        element: <PrivateRoute roles={["admin"]} />,
         children: [
           { index: true, element: <GroepenPage /> },
           {
@@ -85,7 +85,7 @@ const router = createBrowserRouter([
       },
       {
         path: "lesgeverschemas",
-        element: <PrivateRoute roles={["user"]} />,
+        element: <PrivateRoute roles={["admin"]} />,
         children: [
           { index: true, element: <LesgeverschemaPage /> },
           {

@@ -1,6 +1,7 @@
 import AnimatedButton from "../components/shared/AnimatedButton";
 import { Box, Heading, Tabs, TabList, Center, Divider } from "@chakra-ui/react";
 import { useAuth } from "../contexts/Auth.context";
+import HasRoles from "./HasRoles";
 
 export default function Home() {
   const { isAuthed } = useAuth();
@@ -30,14 +31,20 @@ export default function Home() {
         <Tabs variant="soft-rounded" colorScheme="AU" index={-1}>
           <TabList>
             <AnimatedButton to="/over">Over</AnimatedButton>
-            <AnimatedButton to="/lesgevers">Lesgevers</AnimatedButton>
-            <AnimatedButton to="/groepen">Groepen</AnimatedButton>
+            <HasRoles roles={["admin"]}>
+              <AnimatedButton to="/lesgevers">Lesgevers</AnimatedButton>
+            </HasRoles>
+            <HasRoles roles={["admin"]}>
+              <AnimatedButton to="/groepen">Groepen</AnimatedButton>
+            </HasRoles>
             <AnimatedButton to="/lesvoorbereidingen">
               Lesvoorbereidingen
             </AnimatedButton>
-            <AnimatedButton to="/lesgeverschemas">
-              Lesgeverschemas
-            </AnimatedButton>
+            <HasRoles roles={["admin"]}>
+              <AnimatedButton to="/lesgeverschemas">
+                Lesgeverschemas
+              </AnimatedButton>
+            </HasRoles>
           </TabList>
         </Tabs>
       </Box>
